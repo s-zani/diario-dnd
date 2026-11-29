@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diario di viaggio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wood:#21150e; --leather:#3a2416; --leather-2:#2a190f;
+  --parch:#f3e7cc; --parch-2:#e8d6ae; --parch-edge:#d7bd86;
+  --ink:#3a2616; --ink-soft:#6b5238; --ink-faint:#8f7656;
+  --gold:#a8823a; --gold-bright:#d6b265; --crimson:#8b1e1e; --crimson-2:#6e1515;
+  --line:rgba(120,85,40,.35);
+  --c-vivo:#3f6b3a; --c-morto:#8b1e1e; --c-sparito:#55606e; --c-ignoto:#9a7a2c;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family:'EB Garamond',Georgia,'Times New Roman',serif; font-size:18px; line-height:1.5;
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(90,60,35,.55), transparent 60%),
+    repeating-linear-gradient(90deg,#22160f 0 3px,#271a12 3px 8px,#1f140d 8px 13px,#24170f 13px 19px),
+    var(--wood);
+  min-height:100vh; overflow-x:hidden;
+}
+a{color:var(--crimson);text-decoration:none;border-bottom:1px solid rgba(139,30,30,.3)}
+a:hover{border-bottom-color:var(--crimson)}
+a.plain{color:inherit;border-bottom:0}
+a.plain:hover{color:var(--crimson)}
+h1,h2,h3,h4{font-family:'Cinzel',Georgia,serif;font-weight:700;color:var(--ink);line-height:1.2;margin:0}
+h1{font-size:clamp(28px,5vw,38px);color:var(--crimson-2)}
+h2{font-size:21px;margin:30px 0 12px}
+h3{font-size:17px}
+p{margin:0 0 10px}
+ul,ol{margin:6px 0 0;padding-left:20px}
+li{margin:3px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:rgba(120,85,40,.12);padding:0 4px;border-radius:3px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.muted{color:var(--ink-soft)}
+.faint{color:var(--ink-faint)}
+.q{display:inline-block;min-width:1.4em;text-align:center;color:var(--ink-faint);font-family:'Cinzel',serif;font-weight:700}
+.hyp{color:var(--ink-faint);font-style:italic;font-size:.92em}
+.wl{border-bottom:1px dotted var(--ink-faint)}
+* {overflow-wrap:break-word}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(214,178,101,.12), transparent 50%),
+    linear-gradient(180deg,var(--leather),var(--leather-2));
+  border-right:3px double rgba(214,178,101,.35);
+  color:#e9d9b6; padding:26px 16px 20px;
+  box-shadow:inset -10px 0 20px rgba(0,0,0,.35);
+}
+.brand{text-align:center;padding:0 6px 18px;border-bottom:1px solid rgba(214,178,101,.25);margin-bottom:14px}
+.brand .mark{width:54px;height:54px;margin:0 auto 8px;color:var(--gold-bright)}
+.brand b{display:block;font-family:'Cinzel Decorative','Cinzel',serif;font-size:23px;line-height:1.15;color:var(--gold-bright);letter-spacing:.03em}
+.brand small{display:block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c9b38a;margin-top:6px}
+.nav a{
+  display:flex;align-items:center;gap:12px;padding:9px 12px;margin:2px 0;border-radius:4px;border:1px solid transparent;
+  color:#e9d9b6;font-family:'Cinzel',serif;font-size:14px;letter-spacing:.05em;
+}
+.nav a:hover{background:rgba(214,178,101,.08);border-color:rgba(214,178,101,.2)}
+.nav a.active{background:linear-gradient(90deg,rgba(139,30,30,.85),rgba(110,21,21,.55));border-color:rgba(214,178,101,.45);color:#fff3d6}
+.nav a .count{margin-left:auto;font-family:'EB Garamond',serif;font-size:13px;color:#c9b38a}
+.nav .sep{height:1px;background:rgba(214,178,101,.2);margin:10px 8px}
+.side-foot{margin-top:18px;padding:12px;border:1px dashed rgba(214,178,101,.3);border-radius:4px;font-size:14px;color:#c9b38a;text-align:center}
+.side-foot b{display:block;font-family:'Cinzel',serif;color:var(--gold-bright);font-size:13px;letter-spacing:.06em}
+
+main{padding:32px clamp(16px,4vw,48px) 30px;min-width:0}
+.page{
+  position:relative;max-width:920px;margin:0 auto;
+  background:radial-gradient(ellipse at 50% 35%,#f8efd9 0%,var(--parch) 45%,var(--parch-2) 85%,var(--parch-edge) 100%);
+  border-radius:3px;padding:40px clamp(18px,4.5vw,52px) 30px;
+  box-shadow:inset 0 0 70px rgba(120,80,30,.33),0 14px 36px rgba(0,0,0,.55);
+}
+.page::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:.32;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.page > *{position:relative}
+.footer{max-width:920px;margin:14px auto 0;text-align:center;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.1em;color:#bba57d}
+
+/* ---------- mobile chrome ---------- */
+.topbar,.tabbar,.sheet,.backdrop{display:none}
+@media (max-width:860px){
+  body{font-size:17px}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .sidebar{display:none}
+  .topbar{
+    display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;
+    padding:10px 16px;background:linear-gradient(180deg,var(--leather),var(--leather-2));
+    border-bottom:2px solid rgba(214,178,101,.35);color:var(--gold-bright);box-shadow:0 3px 10px rgba(0,0,0,.4);
+  }
+  .topbar .mark{width:28px;height:28px}
+  .topbar b{font-family:'Cinzel Decorative','Cinzel',serif;font-size:19px;white-space:nowrap}
+  .topbar span{margin-left:auto;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.1em;color:#c9b38a;text-transform:uppercase;text-align:right}
+  main{padding:10px 8px calc(84px + env(safe-area-inset-bottom,0px))}
+  .page{padding:24px 16px 22px}
+  .tabbar{
+    display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:linear-gradient(180deg,var(--leather),var(--leather-2));border-top:2px solid rgba(214,178,101,.4);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 14px rgba(0,0,0,.45);
+  }
+  .tabbar a,.tabbar button{
+    display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;border:0;border-radius:4px;background:none;
+    color:#d9c7a0;font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.03em;cursor:pointer;
+  }
+  .tabbar svg.i{width:22px;height:22px}
+  .tabbar .active{color:#fff3d6;background:rgba(139,30,30,.75)}
+  .backdrop{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.45)}
+  .sheet{
+    position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:28;
+    background:linear-gradient(180deg,var(--leather),var(--leather-2));border:1px solid rgba(214,178,101,.45);border-radius:8px;
+    padding:12px;grid-template-columns:repeat(3,1fr);gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.6);
+  }
+  .sheet a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid rgba(214,178,101,.25);border-radius:6px;color:#e9d9b6;font-family:'Cinzel',serif;font-size:12px;text-align:center}
+  .sheet a.active{background:rgba(139,30,30,.75);color:#fff3d6}
+  body.sheet-open .sheet{display:grid}
+  body.sheet-open .backdrop{display:block}
+}
+@media (max-width:420px){ .topbar span{display:none} }
+
+/* ---------- shared pieces ---------- */
+.kicker{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.lead{font-size:1.08em;color:var(--ink-soft);margin-top:8px}
+.orn{display:flex;align-items:center;gap:12px;color:var(--gold);margin:18px 0 22px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 70%)}
+.orn::after{background:linear-gradient(270deg,transparent,var(--gold) 70%)}
+.orn svg{width:46px;height:14px;fill:var(--gold)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.wide{grid-column:1/-1}
+.card{
+  position:relative;background:rgba(255,250,236,.5);border:1px solid var(--line);border-radius:6px;padding:16px 18px;min-width:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 3px rgba(90,60,20,.12);
+}
+.card.feature{border-color:rgba(139,30,30,.45);background:linear-gradient(180deg,rgba(255,248,230,.75),rgba(250,238,210,.5))}
+.card h3{margin-bottom:6px}
+.label{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.label svg.i{width:16px;height:16px}
+.label a{color:var(--gold);border-bottom-color:rgba(168,130,58,.4)}
+.more{display:inline-block;margin-top:8px;font-family:'Cinzel',serif;font-size:13px;letter-spacing:.05em}
+.chip{display:inline-block;padding:1px 9px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:999px;font-size:14px;background:rgba(255,250,236,.6)}
+.badge{display:inline-block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:2px 9px;border-radius:3px;background:var(--crimson);color:#fbefd5}
+.badge.gold{background:var(--gold)}
+.badge.ghost{background:transparent;color:var(--ink-faint);border:1px dashed var(--ink-faint)}
+.empty{padding:18px;border:1px dashed var(--ink-faint);border-radius:6px;text-align:center;color:var(--ink-soft);font-style:italic}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--gold-bright),0 0 22px rgba(214,178,101,.7)}100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}}
+
+/* markdown dentro le carte */
+.md > :last-child, .md li > :last-child{margin-bottom:0}
+.md ul,.md ol{margin:4px 0 10px;padding-left:22px}
+.md li > ul,.md li > ol{margin:2px 0 4px}
+.md h4.sub{font-size:15px;margin:14px 0 6px}
+.md blockquote p{margin:0}
+.img-embed{display:block;width:auto;max-width:100%;max-height:72vh;height:auto;margin:10px auto;border:1px solid var(--line);border-radius:4px;background:#fff;box-shadow:0 2px 8px rgba(90,60,20,.25)}
+.treasure-pic .md{text-align:center}
+.treasure-pic .md em{color:var(--ink-soft)}
+.dl{margin:0;font-size:15.5px}
+.dl dt{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.dl dd{margin:0 0 8px}
+
+/* tables */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:left;padding:8px 10px;border-bottom:2px solid var(--line)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:600}
+.tbl.keycol td:first-child{width:32%}
+.tbl tr:last-child td{border-bottom:0}
+@media (max-width:560px){
+  .tbl.stack thead{display:none}
+  .tbl.stack tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+  .tbl.stack tr:last-child{border-bottom:0}
+  .tbl.stack td{display:block;border:0;padding:2px 4px;width:auto!important}
+  .tbl.stack td:first-child{font-family:'Cinzel',serif;font-size:14px;color:var(--crimson-2)}
+  .tbl.labels td[data-label]:not(:first-child)::before{content:attr(data-label) ": ";font-family:'Cinzel',serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+}
+
+/* wax seal */
+.seal{
+  --c:#8b1e1e; position:relative;flex:none;width:66px;height:66px;display:grid;place-items:center;
+  border-radius:52% 48% 50% 50%/48% 52% 47% 53%;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--c) 55%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%);
+  color:#f8e8c6;font-family:'Cinzel',serif;font-weight:700;font-size:22px;letter-spacing:.02em;
+  box-shadow:0 2px 5px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.25);
+  text-shadow:0 -1px 0 rgba(0,0,0,.35);
+}
+.seal::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed rgba(255,235,200,.45)}
+.seal.lg{width:96px;height:96px;font-size:32px}
+.seal.sm{width:40px;height:40px;font-size:14px}
+.seal.sm::after{inset:4px}
+.seal.locked{--c:#6a6258;color:#d8d0c4}
+
+/* status */
+.status{display:inline-flex;align-items:center;gap:7px;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.status::before{content:"";width:14px;height:14px;border-radius:50% 46% 52% 48%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--s) 50%,#fff),var(--s) 60%);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.st-vivo{--s:var(--c-vivo)} .st-morto{--s:var(--c-morto)} .st-sparito{--s:var(--c-sparito)} .st-ignoto{--s:var(--c-ignoto)}
+
+/* ---------- home ---------- */
+.here{display:flex;gap:16px;align-items:flex-start}
+.here .pin{flex:none;width:44px;height:44px;color:var(--crimson)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:6px}
+.stat{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:rgba(255,250,236,.45);color:var(--ink);border-bottom:1px solid var(--line)}
+.stat:hover{border-color:var(--gold)}
+.stat svg.i{color:var(--crimson);width:22px;height:22px}
+.stat b{display:block;font-family:'Cinzel',serif;font-size:20px;line-height:1}
+.stat span{font-size:14px;color:var(--ink-soft)}
+.date{display:flex;gap:14px;align-items:center}
+.cal{flex:none;width:62px;text-align:center;border:1px solid var(--crimson);border-radius:4px;overflow:hidden;background:#fff8e8}
+.cal small{display:block;background:var(--crimson);color:#fbefd5;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.1em;padding:2px 0}
+.cal b{display:block;font-family:'Cinzel',serif;font-size:26px;line-height:1.2;color:var(--crimson-2)}
+
+/* ---------- chronicles ---------- */
+.sess{display:flex;gap:16px;align-items:center;color:var(--ink);border-bottom:1px solid var(--line)}
+.sess:hover{border-color:var(--gold)}
+.sess .num{flex:none;width:52px;height:52px;display:grid;place-items:center;font-family:'Cinzel',serif;font-weight:700;font-size:22px;color:var(--gold-bright);background:var(--leather);border:2px solid var(--gold);border-radius:50%}
+.sess.next .num{background:transparent;color:var(--ink-faint);border-style:dashed;border-color:var(--ink-faint)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--ink-soft);margin-top:4px}
+.timeline{position:relative;margin:10px 0 0;padding:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold),rgba(168,130,58,.2))}
+.timeline > li{position:relative;padding:0 0 22px 66px;margin:0}
+.timeline .dot{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--parch);border:2px solid var(--gold);color:var(--crimson-2);box-shadow:0 0 0 4px rgba(243,231,204,.9)}
+.timeline .dot svg.i{width:24px;height:24px}
+.timeline .last .dot{background:var(--crimson);color:#fbefd5;border-color:var(--crimson-2)}
+.timeline h3{padding-top:4px}
+.timeline .where{font-size:15px;color:var(--ink-soft);font-style:italic;margin:2px 0 4px}
+blockquote{margin:10px 0;padding:10px 16px;border-left:3px solid var(--crimson);background:rgba(139,30,30,.06);font-style:italic;font-size:1.05em}
+@media (max-width:420px){
+  .timeline::before{left:17px}
+  .timeline > li{padding-left:50px}
+  .timeline .dot{width:36px;height:36px}
+  .timeline .dot svg.i{width:19px;height:19px}
+}
+
+/* ---------- quests ---------- */
+.quest{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.quest:last-child{border-bottom:0}
+.quest .seal{width:40px;height:40px;font-size:15px}
+.quest .seal::after{inset:4px}
+.quest > div:last-child{min-width:0}
+a.card.quest.plain{color:inherit;border-bottom:1px solid var(--line);padding:14px 16px}
+a.card.quest.plain:hover{border-color:var(--gold)}
+.note{font-size:14.5px;color:var(--ink-soft);border:1px dashed var(--line);border-radius:4px;padding:6px 10px;margin:10px 0 0;background:rgba(255,250,236,.4)}
+
+/* ---------- companions ---------- */
+.comp{display:flex;flex-direction:column;gap:10px;color:var(--ink);border-bottom:1px solid var(--line);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.comp:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(90,60,20,.2);border-color:var(--gold)}
+.comp .top{display:flex;gap:14px;align-items:center}
+.comp .who{font-size:15px;color:var(--ink-soft)}
+.vitals{display:flex;gap:8px}
+.vit{flex:1;text-align:center;padding:5px 4px;border:1px solid var(--line);border-radius:4px;background:rgba(255,250,236,.55)}
+.vit b{display:block;font-family:'Cinzel',serif;font-size:19px;line-height:1.1;color:var(--crimson-2)}
+.vit span{font-size:11px;font-family:'Cinzel',serif;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+.comp dl{margin:0;font-size:15.5px}
+.comp dt{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.comp dd{margin:0 0 6px}
+.comp.locked{background:repeating-linear-gradient(135deg,rgba(90,70,50,.06) 0 8px,transparent 8px 16px),rgba(230,218,195,.5);border-style:dashed}
+.comp.locked h3,.comp.locked .who{color:var(--ink-faint)}
+.back{display:inline-flex;align-items:center;gap:6px;font-family:'Cinzel',serif;font-size:13px;letter-spacing:.06em;margin-bottom:16px}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero .vitals{max-width:420px;margin-top:10px}
+
+/* ---------- npcs ---------- */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
+.filters button{font-family:'Cinzel',serif;font-size:12.5px;letter-spacing:.06em;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,250,236,.5);color:var(--ink);cursor:pointer}
+.filters button.on{background:var(--crimson);color:#fbefd5;border-color:var(--crimson-2)}
+.npc .head{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.npc .head h3{margin:0}
+.npc .role{font-size:15px;color:var(--ink-soft)}
+.npc .seal{--c:#6b4a2a}
+.npc .foot{margin-top:8px;font-size:14px;color:var(--ink-faint)}
+
+/* ---------- atlas ---------- */
+.map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#efe1bf;margin-top:6px}
+.legend{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 18px;font-size:15.5px}
+.legend li{display:flex;gap:10px;align-items:flex-start;margin:0}
+.legend .n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--leather);color:var(--gold-bright);font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-top:1px}
+.legend .n.red{background:var(--crimson);color:#fbefd5}
+
+/* ---------- bestiary ---------- */
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px}
+.dex .cell{aspect-ratio:3/4;border:1px solid var(--line);border-radius:6px;background:radial-gradient(circle at 50% 40%,rgba(255,250,236,.6),rgba(200,180,140,.35));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px}
+.dex .cell svg{width:60%;height:auto;fill:#4a3a2a;opacity:.75;filter:blur(.4px)}
+.dex .cell b{font-family:'Cinzel',serif;font-size:15px;color:var(--ink-faint);letter-spacing:.12em}
+.dex .cell small{font-size:12px;color:var(--ink-faint);font-family:'Cinzel',serif}
+.dex a.cell.found{color:var(--ink);border:1px solid var(--gold);background:radial-gradient(circle at 50% 40%,rgba(255,250,236,.9),rgba(214,178,101,.3))}
+.dex a.cell.found svg{fill:var(--crimson-2);opacity:.9;filter:none}
+.dex a.cell.found b{color:var(--crimson-2);font-size:13px;letter-spacing:.02em;text-align:center;line-height:1.15}
+.dex a.cell.found .badge{font-size:9.5px;padding:1px 6px}
+
+/* ---------- treasure ---------- */
+.item{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.item .art{flex:none;width:110px;height:110px}
+.item .art-img{flex:none;display:block;width:110px;height:110px;object-fit:cover;object-position:50% 52%;border-radius:50%;border:3px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.3),inset 0 0 0 2px #fff;background:#fff}
+.item .body{flex:1;min-width:200px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:10px}
+.slot{aspect-ratio:1;border:1px dashed var(--ink-faint);border-radius:6px;display:grid;place-items:center;color:var(--ink-faint);font-family:'Cinzel',serif;font-size:12px;background:rgba(255,250,236,.3)}
+.slot.full{border:1px solid var(--gold);background:rgba(214,178,101,.18)}
+.slot.full svg{width:56%}
+.slot.full img{width:70%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 52%;border-radius:50%;border:2px solid var(--gold)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="gold" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f3dc9a"/><stop offset=".55" stop-color="#c39a45"/><stop offset="1" stop-color="#7d5a1e"/></radialGradient>
+<symbol id="i-tomo" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6M9 10h4"/></symbol>
+<symbol id="i-cronache" viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v11"/><path d="M7 4a2 2 0 0 0-2 2v2h4V6a2 2 0 0 0-2-2z"/><path d="M9 8v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1H11"/><path d="M12 9h4M12 12h4"/></symbol>
+<symbol id="i-missioni" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></symbol>
+<symbol id="i-compagni" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M12 8v8M8.5 11h7"/></symbol>
+<symbol id="i-personaggi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1.2-4 4.2-5.8 7.5-5.8s6.3 1.8 7.5 5.8"/></symbol>
+<symbol id="i-atlante" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></symbol>
+<symbol id="i-bestiario" viewBox="0 0 24 24"><path d="M5 20c.5-6 2.5-11 6-15"/><path d="M10 20c.3-4.5 1.8-8.5 4.8-11.5"/><path d="M15 20c.2-3 1.2-6 3.8-8"/></symbol>
+<symbol id="i-tesori" viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="10" rx="1"/><path d="M3 10a9 5.5 0 0 1 18 0"/><path d="M3 14h18"/><rect x="10.5" y="12.5" width="3" height="3.5" rx=".5"/></symbol>
+<symbol id="i-mondo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+<symbol id="i-altro" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-mug" viewBox="0 0 24 24"><path d="M5 8h10v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M15 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/><path d="M5 8c0-2 2-3.5 5-3.5S15 6 15 8"/><path d="M8.5 11v6M11.5 11v6"/></symbol>
+<symbol id="i-rissa" viewBox="0 0 24 24"><path d="M4 4l10 10M20 4L10 14"/><path d="M6.5 15.5l2 2M17.5 15.5l-2 2"/><path d="M5 19l3-3M19 19l-3-3"/></symbol>
+<symbol id="i-lanterna" viewBox="0 0 24 24"><path d="M12 2v2M9 4h6"/><path d="M8 7h8l-1 11H9z"/><path d="M8 7l1-3M16 7l-1-3"/><path d="M7.5 18h9M10 21h4"/><path d="M12 10.5c1 1 1 2.5 0 3.5-1-1-1-2.5 0-3.5z"/></symbol>
+<symbol id="i-calice" viewBox="0 0 24 24"><path d="M7 3h10c0 5-2 8.5-5 8.5S7 8 7 3z"/><path d="M12 11.5V18M8 21h8M9 18h6"/></symbol>
+<symbol id="i-forca" viewBox="0 0 24 24"><path d="M4 21h11M7 21V3h10M17 3v4"/><path d="M7 7l4-4"/><circle cx="17" cy="9.2" r="2"/><path d="M17 11.2v3"/></symbol>
+<symbol id="i-lucchetto" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></symbol>
+<symbol id="i-freccia" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-indietro" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-occhio" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-chiave" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></symbol>
+<symbol id="s-drago" viewBox="0 0 100 100"><path d="M50 18c6 0 10 6 11 12l20-12-8 18 18-2-16 14 10 8-18 2c-2 10-7 22-17 30-10-8-15-20-17-30l-18-2 10-8-16-14 18 2-8-18 20 12c1-6 5-12 11-12z"/></symbol>
+<symbol id="s-teschio" viewBox="0 0 100 100"><path d="M50 14c-20 0-32 14-32 31 0 10 5 17 11 21v12h8v-7h6v7h14v-7h6v7h8V66c6-4 11-11 11-21 0-17-12-31-32-31zm-13 40a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm26 0a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></symbol>
+<symbol id="s-melma" viewBox="0 0 100 100"><path d="M12 82c0-26 14-50 38-50s38 24 38 50c-6-4-11 1-16 1s-8-5-14-5-9 5-14 5-8-5-14-5-12 7-18 4z"/><circle cx="40" cy="55" r="5" fill="#efe1bf"/><circle cx="60" cy="52" r="4" fill="#efe1bf"/></symbol>
+<symbol id="s-ragno" viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="16" ry="20"/><circle cx="50" cy="34" r="10"/><path d="M36 50L14 34l-6 8M36 58L10 56l-4 10M37 66L16 78l-2 10M64 50l22-16 6 8M64 58l26-2 4 10M63 66l21 12 2 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-lupo" viewBox="0 0 100 100"><path d="M22 20l12 18c5-2 11-3 16-3s11 1 16 3l12-18 4 30c3 6 4 12 2 18L66 84H34L16 68c-2-6-1-12 2-18z"/></symbol>
+<symbol id="s-tentacolo" viewBox="0 0 100 100"><path d="M48 90c-4-18 6-26 2-40-3-10-14-12-12-24 2-9 12-12 18-6-6 0-9 4-7 9 3 7 15 10 17 24 2 15-8 22-4 37z"/><path d="M22 90c0-12 4-20 0-30-2-6-8-8-6-14 1-4 6-5 9-2-2 1-3 3-2 5 2 4 8 7 8 16 0 10-4 15-3 25z"/></symbol>
+</defs>
+</svg>
+<div class="topbar">
+  <svg class="i mark" viewBox="0 0 24 24"><use href="#i-tomo"/></svg>
+  <b>Diario di viaggio</b>
+  <span>Le cronache della compagnia</span>
+</div>
+<div class="app">
+  <aside class="sidebar" aria-label="Sezioni">
+    <div class="brand">
+      <svg class="i mark" viewBox="0 0 24 24" style="stroke-width:1.2"><use href="#i-tomo"/></svg>
+      <b>Diario di viaggio</b>
+      <small>Le cronache della compagnia</small>
+    </div>
+    <nav class="nav"><a href="#tomo" data-nav="tomo"><svg class="i"><use href="#i-tomo"/></svg>Il Tomo</a><a href="#cronache" data-nav="cronache"><svg class="i"><use href="#i-cronache"/></svg>Cronache<span class="count">1</span></a><a href="#missioni" data-nav="missioni"><svg class="i"><use href="#i-missioni"/></svg>Missioni<span class="count">1 · 4</span></a><div class="sep"></div><a href="#compagni" data-nav="compagni"><svg class="i"><use href="#i-compagni"/></svg>Compagni<span class="count">5/6</span></a><a href="#personaggi" data-nav="personaggi"><svg class="i"><use href="#i-personaggi"/></svg>Personaggi<span class="count">6</span></a><a href="#atlante" data-nav="atlante"><svg class="i"><use href="#i-atlante"/></svg>Atlante<span class="count">2</span></a><a href="#bestiario" data-nav="bestiario"><svg class="i"><use href="#i-bestiario"/></svg>Bestiario<span class="count">0</span></a><a href="#tesori" data-nav="tesori"><svg class="i"><use href="#i-tesori"/></svg>Tesori<span class="count">1</span></a><div class="sep"></div><a href="#mondo" data-nav="mondo"><svg class="i"><use href="#i-mondo"/></svg>Il mondo</a></nav>
+    <div class="side-foot"><b>Prossima sessione</b>Sessione 2 · data da fissare</div>
+  </aside>
+  <main>
+    <div class="page">
+<section class="view" id="v-tomo" hidden>
+<div class="kicker">Pagina iniziale</div><h1>Il Tomo</h1><p class="lead">Il diario della campagna: cosa è successo, chi abbiamo incontrato, cosa resta da scoprire.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="card feature here"><svg class="i pin" viewBox="0 0 24 24"><use href="#i-pin"/></svg><div><div class="label">Dove ci siamo fermati · <a href="#cronache/1">sessione 1</a></div><h3>All'impiccagione di Liliane LaBouche, all'alba</h3><p>Mayka le ha appena strappato il medaglione <span class="hyp">(da confermare: gli appunti finiscono qui)</span>.</p></div></div><div class="grid g2" style="margin-top:14px"><div class="card"><div class="label"><svg class="i"><use href="#i-missioni"/></svg>Missione attiva</div><h3>Avere notizie di <a href="#personaggi/scirocco">Scirocco</a>, partendo da <a href="#personaggi/liliane-labouche">Liliane LaBouche</a></h3><p class="muted">Liliane è stata impiccata: si riparte dal <a href="#tesori/medaglione-di-liliane-labouche">medaglione</a>?</p><a class="more" href="#missioni">Apri le missioni ›</a></div><div class="card"><div class="label"><svg class="i"><use href="#i-cronache"/></svg>Prossima sessione</div><div class="date"><div class="cal"><small>Sess.</small><b>2</b></div><div><h3>Sessione 2</h3><p class="muted" style="margin:0">Data da fissare</p></div></div></div></div><h2>L'ultima sessione in breve</h2><div class="card"><div class="label">Sessione 1 · Una rissa, una cena e un&#x27;impiccagione</div><div class="md"><p>Siamo a <a href="#atlante/port-roy">Port-Roy</a>. <a href="#compagni/tedr">Tedr</a> e <a href="#compagni/jonas">Jonas</a> bevono in una locanda, <a href="#compagni/nereus">Nereus</a> arriva cercando un letto e i tre si ubriacano insieme. <a href="#compagni/mayka">Mayka</a> scatena una rissa e scappa; lo ritroviamo in un vicolo e diventiamo amici. A cena arriva la notizia che la piratessa <a href="#personaggi/liliane-labouche">Liliane LaBouche</a> è stata catturata. All'alba andiamo alla sua impiccagione per chiederle di <a href="#personaggi/scirocco">Scirocco</a>: lei tira fuori un medaglione e Mayka glielo strappa di mano.</p></div><a class="more" href="#cronache/1">Leggi la cronaca ›</a></div><h2>Lo scheletro della storia</h2><div class="card"><div class="md"><ul><li><b>Dove siamo:</b> <a href="#atlante/port-roy">Port-Roy</a>, città di porto fondata dall'esploratore <a href="#personaggi/roy-richards">Roy Richards</a>.</li><li><b>Come è iniziata:</b> il gruppo si conosce in una locanda di Port-Roy, tra birre e una rissa.</li><li><b>La missione principale:</b> per ora, trovare <a href="#personaggi/scirocco">Scirocco</a> per Mayka. In mano abbiamo il <a href="#tesori/medaglione-di-liliane-labouche">medaglione</a> del tesoro di <a href="#personaggi/liliane-labouche">Liliane LaBouche</a>.</li><li><b>Cosa vuole ognuno di noi:</b><ul><li><a href="#compagni/nereus">Nereus</a>: risposte sull'origine della sua specie</li><li><a href="#compagni/mayka">Mayka</a>: ritrovare <a href="#personaggi/scirocco">Scirocco</a> per la rivincita</li><li><a href="#compagni/tedr">Tedr</a>: vendetta contro il drago nero che ha massacrato il suo clan</li><li><a href="#compagni/jabari">Jabari</a>: trovare il comandante dei predoni che gli hanno ucciso la famiglia</li></ul></li></ul></div></div><h2>Il codice</h2><div class="stats"><a class="stat" href="#compagni"><svg class="i"><use href="#i-compagni"/></svg><div><b>5<small class="faint" style="font-size:13px"> / 6</small></b><span>compagni</span></div></a><a class="stat" href="#personaggi"><svg class="i"><use href="#i-personaggi"/></svg><div><b>6</b><span>personaggi</span></div></a><a class="stat" href="#missioni"><svg class="i"><use href="#i-occhio"/></svg><div><b>4</b><span>misteri aperti</span></div></a><a class="stat" href="#atlante"><svg class="i"><use href="#i-atlante"/></svg><div><b>2</b><span>luoghi e fazioni</span></div></a><a class="stat" href="#bestiario"><svg class="i"><use href="#i-bestiario"/></svg><div><b>0</b><span>mostri</span></div></a><a class="stat" href="#tesori"><svg class="i"><use href="#i-tesori"/></svg><div><b>1</b><span>tesori</span></div></a></div>
+</section>
+<section class="view" id="v-cronache" hidden>
+<div class="kicker">Le sessioni</div><h1>Cronache</h1><p class="lead">Una pagina per ogni sessione giocata.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid"><a class="card sess" href="#cronache/1"><div class="num">I</div><div><h3>Una rissa, una cena e un&#x27;impiccagione</h3><div class="meta"><span>Sessione 1</span><span>Data: <span class="q">?</span></span><span>Port-Roy</span></div><div class="meta"><span>Nereus · Mayka · Jonas · Tedr</span></div></div><svg class="i" style="margin-left:auto;color:var(--gold)"><use href="#i-freccia"/></svg></a><div class="card sess next"><div class="num">II</div><div><h3 class="faint">Da scrivere</h3><div class="meta"><span>Sessione 2</span><span>Data da fissare</span></div></div><span class="badge ghost" style="margin-left:auto">In arrivo</span></div></div>
+</section>
+<section class="view" id="v-cronache-1" hidden>
+<a class="back" href="#cronache"><svg class="i"><use href="#i-indietro"/></svg>Tutte le cronache</a><div class="kicker">Sessione 1 · data <span class="q">?</span></div><h1>Una rissa, una cena e un&#x27;impiccagione</h1><div class="meta" style="margin-top:8px"><span>Presenti: Stefano (Nereus), Giulio (Mayka), Fabri (Jonas), Tede (Tedr)</span><span>Master: <span class=q>?</span></span></div><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="md"><p>Siamo a <a href="#atlante/port-roy">Port-Roy</a>. <a href="#compagni/tedr">Tedr</a> e <a href="#compagni/jonas">Jonas</a> bevono in una locanda, <a href="#compagni/nereus">Nereus</a> arriva cercando un letto e i tre si ubriacano insieme. <a href="#compagni/mayka">Mayka</a> scatena una rissa e scappa; lo ritroviamo in un vicolo e diventiamo amici. A cena arriva la notizia che la piratessa <a href="#personaggi/liliane-labouche">Liliane LaBouche</a> è stata catturata. All'alba andiamo alla sua impiccagione per chiederle di <a href="#personaggi/scirocco">Scirocco</a>: lei tira fuori un medaglione e Mayka glielo strappa di mano.</p></div><h2>Le scene</h2><ol class="timeline"><li><div class="dot"><svg class="i"><use href="#i-mug"/></svg></div><h3>1 · La locanda</h3><div class="where"><a href="#atlante/port-roy">Port-Roy</a>, locanda (nome?)</div><div class="md"><ul><li>Tedr è arrivato in città da poco e si è lasciato andare alla bella vita. Conosce Jonas, figlio di ricchi e gran festaiolo della città, che a un certo punto «è asceso» e ha cambiato vita.</li><li>Tedr e Jonas bevono una birra insieme.</li><li>Nereus aveva un indirizzo in città, ma arriva troppo tardi e va alla locanda a cercare da dormire.</li><li>I tre si ubriacano.</li></ul></div></li><li><div class="dot"><svg class="i"><use href="#i-rissa"/></svg></div><h3>2 · La rissa</h3><div class="where">stessa locanda</div><div class="md"><ul><li>Mayka scatena una rissa e scappa. Viene cacciato dalla locanda.</li><li>Scappiamo anche noi.</li></ul></div></li><li><div class="dot"><svg class="i"><use href="#i-lanterna"/></svg></div><h3>3 · Il vicolo</h3><div class="where"><a href="#atlante/port-roy">Port-Roy</a></div><div class="md"><ul><li>Troviamo Mayka in un vicolo, in una situazione molto buffa. Diventiamo amici.</li></ul></div></li><li><div class="dot"><svg class="i"><use href="#i-calice"/></svg></div><h3>4 · La cena</h3><div class="where">ristorante dell'amico di Jonas, nella parte elegante della città</div><div class="md"><ul><li>Ci raccontiamo le nostre storie.</li><li>Arriva un messaggero: è stata catturata la temutissima e famosissima piratessa <a href="#personaggi/liliane-labouche">Liliane LaBouche</a>.</li><li>Il gruppo decide che è l'occasione per Mayka di avere notizie di <a href="#personaggi/scirocco">Scirocco</a>: bisogna parlarle prima che la impicchino.</li></ul></div></li><li class="last"><div class="dot"><svg class="i"><use href="#i-forca"/></svg></div><h3>5 · L'impiccagione</h3><div class="where">all'alba, nella piazza sulla strada dei palazzi del potere, dal lato del porto commerciale</div><div class="md"><ul><li>La piratessa libera una mano, tira fuori un <a href="#tesori/medaglione-di-liliane-labouche">medaglione</a> e grida: «Che il mio tesoro vada a chi è degno di trovarlo».</li><li>Mayka lo afferra e riesce a strapparglielo di mano.</li></ul></div> <span class="badge">Ci siamo fermati qui</span></li></ol><div class="grid g2"><div class="card wide"><div class="label">PNG</div><div class="md"><ul><li><a href="#personaggi/liliane-labouche">Liliane LaBouche</a> — <em>nuova</em> — piratessa famosissima, catturata e portata all'impiccagione. Ha lanciato il medaglione del suo tesoro.</li><li><a href="#personaggi/roy-richards">Roy Richards</a> — <em>nominato</em> — l'esploratore che ha fondato Port-Roy circa 200 anni fa, poi scomparso.</li><li><a href="#personaggi/tito">Tito</a> e <a href="#personaggi/tiberio">Tiberio</a> — <em>nuovi</em> — abitano all'inizio della parte elegante della città. Chi sono: da chiedere.</li><li>L'amico di Jonas — ha il ristorante dove abbiamo cenato. Nome: da chiedere.</li></ul></div></div><div class="card"><div class="label">Luoghi e fazioni</div><div class="md"><ul><li><a href="#atlante/port-roy">Port-Roy</a> — la città dove siamo. Porto commerciale sporco, parte elegante verso il centro, una strada che le divide e porta a prigione, tribunale e palazzi del potere.</li><li><a href="#atlante/l-impero">L&#x27;Impero</a> — per cui lavorava Roy Richards.</li></ul></div></div><div class="card"><div class="label">Indizi e misteri</div><div class="md"><ul><li>Il medaglione di Liliane LaBouche: «Che il mio tesoro vada a chi è degno di trovarlo». Porta a un tesoro?</li><li>Roy Richards è sparito durante la sua ultima spedizione verso una zona sconosciuta. Nessuno è tornato.</li><li>Nereus aveva un indirizzo in città: di chi? Ci andrà?</li></ul></div></div><div class="card"><div class="label">Decisioni e promesse</div><div class="md"><ul><li>Il gruppo ha deciso di aiutare Mayka a cercare notizie di Scirocco, a partire da Liliane LaBouche.</li></ul></div></div><div class="card wide"><div class="label">Bottino e soldi</div><div class="md"><div class="tblwrap"><table class="tbl stack labels"><thead><tr><th>Cosa</th><th>Chi lo ha preso</th><th>Note</th></tr></thead><tbody><tr><td data-label="Cosa"><a href="#tesori/medaglione-di-liliane-labouche">Medaglione di Liliane LaBouche</a></td><td data-label="Chi lo ha preso"><a href="#compagni/mayka">Mayka</a></td><td data-label="Note">strappato alla piratessa durante l'impiccagione</td></tr></tbody></table></div></div></div><div class="card"><div class="label">Gli altri del gruppo</div><div class="md"><ul><li><a href="#compagni/tedr">Tedr</a> — arrivato da poco a Port-Roy, si era dato alla bella vita.</li><li><a href="#compagni/jonas">Jonas</a> — figlio di ricchi, era il gran festaiolo della città; poi «è asceso» e ha cambiato vita. Ha un amico ristoratore nella parte elegante.</li><li><a href="#compagni/mayka">Mayka</a> — ha causato la rissa ed è stato cacciato dalla locanda.</li></ul></div></div><div class="card"><div class="label">Fili aperti</div><div class="md"><ul><li><b>Nuovi:</b> notizie su Scirocco tramite Liliane; il medaglione e il tesoro; la scomparsa di Roy Richards; l'indirizzo di Nereus.</li></ul></div></div></div><h2>Dove ci siamo fermati</h2><div class="card feature here"><svg class="i pin" viewBox="0 0 24 24"><use href="#i-pin"/></svg><div class="md"><p>All'impiccagione di Liliane LaBouche, all'alba: Mayka le ha appena strappato il medaglione <span class="hyp">(da confermare: gli appunti finiscono qui)</span>.</p></div></div>
+</section>
+<section class="view" id="v-missioni" hidden>
+<div class="kicker">Registro</div><h1>Missioni</h1><p class="lead">Cosa stiamo cercando, cosa non abbiamo ancora capito, cosa vuole ognuno di noi.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><h2 style="margin-top:0">Missione attiva</h2><div class="card feature" style="margin-bottom:12px"><div class="quest" style="padding:0;border:0"><div class="seal">!</div><div><h3>Avere notizie di <a href="#personaggi/scirocco">Scirocco</a>, partendo da <a href="#personaggi/liliane-labouche">Liliane LaBouche</a></h3><div class="meta"><span>Da: decisione del gruppo, per <a href="#compagni/mayka">Mayka</a></span><span>Dalla <a href="#cronache/1">sessione 1</a></span></div><p class="note">Stato: Liliane è stata impiccata: si riparte dal <a href="#tesori/medaglione-di-liliane-labouche">medaglione</a>?</p></div></div></div><h2 id="missioni-misteri">Misteri</h2><div class="card"><div class="quest"><div class="seal" style="--c:#9a7a2c">?</div><div class="md"><p>Il <b><a href="#tesori/medaglione-di-liliane-labouche">medaglione</a></b> di Liliane LaBouche (c'è il disegno del master): «Che il mio tesoro vada a chi è degno di trovarlo». Dove porta? Ora ce l'ha Mayka. (<a href="#cronache/1">sessione 1</a>)</p></div></div><div class="quest"><div class="seal" style="--c:#9a7a2c">?</div><div class="md"><p>Che fine ha fatto <a href="#personaggi/roy-richards">Roy Richards</a>? Cosa c'era nella zona sconosciuta verso cui andava? (<a href="#cronache/1">sessione 1</a>)</p></div></div><div class="quest"><div class="seal" style="--c:#9a7a2c">?</div><div class="md"><p><b>L'indirizzo di Nereus</b> in città: di chi è? Nereus è arrivato troppo tardi. (<a href="#cronache/1">sessione 1</a>)</p></div></div><div class="quest"><div class="seal" style="--c:#9a7a2c">?</div><div class="md"><p>Chi sono <a href="#personaggi/tito">Tito</a> e <a href="#personaggi/tiberio">Tiberio</a>? (<a href="#cronache/1">sessione 1</a>)</p></div></div></div><h2>Obiettivi personali</h2><div class="grid g2"><a class="card quest plain" href="#compagni/nereus"><div class="seal sm" style="--c:#3f6b3a">NO</div><div><h3>Nereus</h3><p style="margin:0">L'origine della sua specie</p></div></a><a class="card quest plain" href="#compagni/mayka"><div class="seal sm" style="--c:#45607a">MR</div><div><h3>Mayka</h3><p style="margin:0">Scirocco, per la rivincita</p></div></a><a class="card quest plain" href="#compagni/jonas"><div class="seal sm" style="--c:#a8823a">JL</div><div><h3>Jonas</h3><p style="margin:0"><span class="faint">? Non lo sappiamo ancora.</span></p></div></a><a class="card quest plain" href="#compagni/jabari"><div class="seal sm" style="--c:#2f4f6b">JM</div><div><h3>Jabari</h3><p style="margin:0">Il comandante dei predoni che gli hanno sterminato la famiglia, scomparso</p></div></a><a class="card quest plain" href="#compagni/tedr"><div class="seal sm" style="--c:#a4562a">RT</div><div><h3>Tedr</h3><p style="margin:0">Vendetta contro il drago nero che ha massacrato il suo clan</p></div></a><a class="card quest plain" href="#compagni/nenphis"><div class="seal sm locked">?</div><div><h3 class="faint">Nenphis</h3><p style="margin:0" class="faint">???</p></div></a></div><h2>Dettagli da tenere a mente</h2><div class="card"><div class="md"><ul><li>Mayka è stato cacciato dalla locanda della rissa: meglio non tornarci con lui.</li><li>Jonas «è asceso» e ha cambiato vita: cosa gli è successo?</li></ul></div></div><h2>Chiuse</h2><div class="empty">Nessuna missione chiusa per ora.</div>
+</section>
+<section class="view" id="v-compagni" hidden>
+<div class="kicker">Il gruppo</div><h1>Compagni</h1><p class="lead">Tutti al 1° livello. Tocca una carta per aprire la scheda.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g3"><a class="card comp" href="#compagni/nereus"><div class="top"><div class="seal" style="--c:#3f6b3a">NO</div><div><h3>Nereus Ormen</h3><div class="who">Elfo dei boschi · Druido</div><div class="who">Stefano</div></div></div><div class="vitals"><div class="vit"><b>15</b><span>CA</span></div><div class="vit"><b>12</b><span>PF</span></div><div class="vit"><b>1</b><span>Liv.</span></div></div><dl><dt>Ruolo</dt><dd>Cura con Parola guaritrice (1° livello), colpisce da lontano con Produrre fiamma (trucchetto), aiuta nelle prove con Guida (trucchetto)</dd><dt>Cerca</dt><dd>L'origine della sua specie</dd></dl></a><a class="card comp" href="#compagni/mayka"><div class="top"><div class="seal" style="--c:#45607a">MR</div><div><h3>Mayka Rings</h3><div class="who">Goliath · Monaco</div><div class="who">Giulio</div></div></div><div class="vitals"><div class="vit"><b>15</b><span>CA</span></div><div class="vit"><b>9</b><span>PF</span></div><div class="vit"><b>1</b><span>Liv.</span></div></div><dl><dt>Ruolo</dt><dd>Combatte in mischia a mani nude, con lancia e pugnali</dd><dt>Cerca</dt><dd>Scirocco, per la rivincita</dd></dl></a><a class="card comp" href="#compagni/jonas"><div class="top"><div class="seal" style="--c:#a8823a">JL</div><div><h3>Jonas Levi</h3><div class="who">Aasimar · Chierico</div><div class="who">Fabri</div></div></div><div class="vitals"><div class="vit"><b>14</b><span>CA</span></div><div class="vit"><b>10</b><span>PF</span></div><div class="vit"><b>1</b><span>Liv.</span></div></div><dl><dt>Ruolo</dt><dd>Il guaritore principale</dd><dt>Cerca</dt><dd><span class="faint">?</span></dd></dl></a><a class="card comp" href="#compagni/jabari"><div class="top"><div class="seal" style="--c:#2f4f6b">JM</div><div><h3>Jabari Livius M&#x27;arke</h3><div class="who">Umano · Guerriero</div><div class="who">Ricky</div></div></div><div class="vitals"><div class="vit"><b>16</b><span>CA</span></div><div class="vit"><b>11</b><span>PF</span></div><div class="vit"><b>1</b><span>Liv.</span></div></div><dl><dt>Ruolo</dt><dd>Il picchiatore in prima linea</dd><dt>Cerca</dt><dd>Il comandante dei predoni che gli hanno sterminato la famiglia, scomparso</dd></dl></a><a class="card comp" href="#compagni/tedr"><div class="top"><div class="seal" style="--c:#a4562a">RT</div><div><h3>Rakhazar Tedhr</h3><div class="who">Dragonide di rame · Paladino</div><div class="who">Tede · al tavolo «Tedr»</div></div></div><div class="vitals"><div class="vit"><b>18</b><span>CA</span></div><div class="vit"><b>11</b><span>PF</span></div><div class="vit"><b>1</b><span>Liv.</span></div></div><dl><dt>Ruolo</dt><dd>Il tank</dd><dt>Cerca</dt><dd>Vendetta contro il drago nero che ha massacrato il suo clan</dd></dl></a><a class="card comp locked" href="#compagni/nenphis"><div class="top"><div class="seal locked"><svg class="i" style="width:26px;height:26px"><use href="#i-lucchetto"/></svg></div><div><h3>Nenphis</h3><div class="who">??? · ???</div><div class="who">Nico</div></div></div><div class="vitals"><div class="vit"><b>?</b><span>CA</span></div><div class="vit"><b>?</b><span>PF</span></div><div class="vit"><b>1</b><span>Liv.</span></div></div><dl><dt>Stato</dt><dd>Scheda non ancora arrivata</dd></dl></a></div><h2>Chi sa fare cosa</h2><div class="muted md" style="font-size:15.5px"><p>Dalle schede. Per gli incantesimi: <b>trucchetto</b> = gratis e a volontà; <b>1° livello</b> = consuma uno slot.</p></div><div class="card" style="padding:6px 10px"><div class="md"><div class="tblwrap"><table class="tbl stack keycol"><thead><tr><th>Serve…</th><th>Chi</th></tr></thead><tbody><tr><td data-label="Serve…"><b>Curare</b></td><td data-label="Chi"><a href="#compagni/jonas">Jonas</a>: Cura ferite e Parola guaritrice (1° livello), Mani guaritrici (1 volta per riposo lungo), Salvare i morenti (trucchetto) · <a href="#compagni/nereus">Nereus</a>: Parola guaritrice (1° livello) · <a href="#compagni/mayka">Mayka</a>: Parola guaritrice (1 volta gratis per riposo lungo) · <a href="#compagni/tedr">Tedr</a>: Imposizione delle mani (5 punti per riposo lungo)</td></tr><tr><td data-label="Serve…"><b>Colpire da lontano</b></td><td data-label="Chi">Jonas: Fiamma sacra e Rintocco dei morti (trucchetti) · Nereus: Produrre fiamma (trucchetto) · <a href="#compagni/jabari">Jabari</a>: 8 giavellotti · Tedr: 6 giavellotti, soffio acido</td></tr><tr><td data-label="Serve…"><b>Corpo a corpo</b></td><td data-label="Chi">Tedr (spada lunga, cotta di maglia e scudo, CA 18) · Jabari (spadone, cotta di maglia, CA 16) · Mayka (monaco, CA 15) · Jonas (mazza, giaco di maglia e scudo, CA 14)</td></tr><tr><td data-label="Serve…"><b>Aiutare in una prova</b></td><td data-label="Chi">Guida (trucchetto): Mayka e Nereus</td></tr><tr><td data-label="Serve…"><b>Sentire la magia</b></td><td data-label="Chi">Jonas: Individuazione del magico (1° livello, o rituale senza slot)</td></tr><tr><td data-label="Serve…"><b>Fare luce</b></td><td data-label="Chi">Jonas: Luce (trucchetto)</td></tr><tr><td data-label="Serve…"><b>Parlare, convincere</b></td><td data-label="Chi">Jonas e Tedr (Persuasione +3)</td></tr><tr><td data-label="Serve…"><b>Intimidire</b></td><td data-label="Chi">Tedr (+5) · Jabari (+3)</td></tr><tr><td data-label="Serve…"><b>Capire se uno mente</b></td><td data-label="Chi">Mayka (Intuizione +5) · Jonas (Intuizione +4)</td></tr><tr><td data-label="Serve…"><b>Forza, arrampicarsi, nuotare</b></td><td data-label="Chi">Jabari (Atletica +5)</td></tr><tr><td data-label="Serve…"><b>Navigare</b></td><td data-label="Chi">Jonas e Jabari (strumenti da navigatore)</td></tr><tr><td data-label="Serve…"><b>Aprire serrature</b></td><td data-label="Chi">Tedr (arnesi da scasso)</td></tr></tbody></table></div></div></div><h2>Lingue</h2><div class="card" style="padding:6px 10px"><div class="md"><div class="tblwrap"><table class="tbl stack keycol"><thead><tr><th>Lingua</th><th>Chi la parla</th></tr></thead><tbody><tr><td data-label="Lingua">Comune</td><td data-label="Chi la parla">tutti</td></tr><tr><td data-label="Lingua">Elfico</td><td data-label="Chi la parla">Nereus, Jabari</td></tr><tr><td data-label="Lingua">Nanico</td><td data-label="Chi la parla">Nereus, Mayka</td></tr><tr><td data-label="Lingua">Draconico</td><td data-label="Chi la parla">Jonas, <a href="#compagni/tedr">Tedr</a></td></tr><tr><td data-label="Lingua">Gigante</td><td data-label="Chi la parla">Mayka, Tedr</td></tr><tr><td data-label="Lingua">Gnomesco</td><td data-label="Chi la parla">Jonas, Jabari</td></tr><tr><td data-label="Lingua">Abissale</td><td data-label="Chi la parla">Jabari (se il master lo approva)</td></tr><tr><td data-label="Lingua">Druidico</td><td data-label="Chi la parla">solo Nereus (lingua segreta dei druidi)</td></tr></tbody></table></div></div></div><h2>Legami dentro il gruppo</h2><div class="card"><div class="md"><ul><li><a href="#compagni/jonas">Jonas</a> e <a href="#compagni/tedr">Tedr</a> si conoscevano già prima dell'avventura: amici di bevute da tempo.</li></ul></div></div>
+</section>
+<section class="view" id="v-compagni-nereus" hidden>
+<a class="back" href="#compagni"><svg class="i"><use href="#i-indietro"/></svg>Tutti i compagni</a><div class="hero"><div class="seal lg" style="--c:#3f6b3a">NO</div><div style="flex:1;min-width:200px"><div class="kicker">Stefano</div><h1>Nereus Ormen</h1><p class="muted" style="margin:4px 0 0">Elfo dei boschi · Druido · Contadino</p><div class="vitals"><div class="vit"><b>15</b><span>CA</span></div><div class="vit"><b>12</b><span>PF</span></div><div class="vit"><b>1</b><span>Livello</span></div></div></div></div><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g2"><div class="card wide"><div class="label">In sintesi</div><div class="md"><dl class="dl"><dt>Classe armatura</dt><dd>15 (armatura di cuoio e scudo)</dd><dt>Punti forti</dt><dd>Saggezza 17, Destrezza 14; Percezione passiva 15</dd><dt>Cosa fa per il gruppo</dt><dd>Cura con Parola guaritrice (1° livello), colpisce da lontano con Produrre fiamma (trucchetto), aiuta nelle prove con Guida (trucchetto). Incantesimi di 1° livello: Intralciare, Luminescenza, Onda tonante, Parlare con gli animali (2 slot)</dd><dt>Lingue</dt><dd>Comune, Elfico, Nanico, Druidico</dd></dl></div></div><div class="card"><div class="label">Chi è</div><div class="md"><ul><li>Cerca risposte sull'origine della sua specie (così si è presentato alla <a href="#cronache/1">sessione 1</a>).</li><li>È arrivato a <a href="#atlante/port-roy">Port-Roy</a> con un indirizzo in città, ma troppo tardi: ha dormito in locanda. Di chi è l'indirizzo: da scrivere.</li><li>Origini, carattere, perché è partito all'avventura: da scrivere.</li></ul></div></div></div>
+</section>
+<section class="view" id="v-compagni-mayka" hidden>
+<a class="back" href="#compagni"><svg class="i"><use href="#i-indietro"/></svg>Tutti i compagni</a><div class="hero"><div class="seal lg" style="--c:#45607a">MR</div><div style="flex:1;min-width:200px"><div class="kicker">Giulio</div><h1>Mayka Rings</h1><p class="muted" style="margin:4px 0 0">Goliath (gigante delle tempeste) · Monaco · Accolito · Caotico neutrale</p><div class="vitals"><div class="vit"><b>15</b><span>CA</span></div><div class="vit"><b>9</b><span>PF</span></div><div class="vit"><b>1</b><span>Livello</span></div></div></div></div><p class="lead" style="margin:14px 0 0">Monaco goliath che combatte perché gli piace, e cerca la piratessa <a href="#personaggi/scirocco">Scirocco</a> per la rivincita.</p><p class="note">La storia qui sotto viene dalla scheda di Giulio: <b>la sai tu, non per forza Nereus.</b></p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g2"><div class="card wide"><div class="label">In sintesi</div><div class="md"><dl class="dl"><dt>Classe armatura</dt><dd>15 (senza armatura)</dd><dt>Punti forti</dt><dd>Saggezza 16, Destrezza 15; Intuizione +5; veloce (35 piedi)</dd><dt>Cosa fa per il gruppo</dt><dd>Combatte in mischia a mani nude, con lancia e pugnali. Ha Guida (trucchetto) e una Parola guaritrice gratis per riposo lungo. Quando qualcuno lo ferisce può rispondere con 1d8 danni da tuono (reazione)</dd><dt>Lingue</dt><dd>Comune, Gigante, Nanico</dd></dl></div></div><div class="card wide"><div class="label">Origini</div><div class="md"><ul><li>Viene dagli <b>Invitti</b>, una tribù di goliath delle montagne che è anche un ordine monastico e venera il combattimento.</li><li>Cresciuto dalla madre <b>Liria</b>, campionessa della tribù, che sapeva dimostrargli affetto solo combattendo.</li><li>A 9 anni il sangue dei giganti delle tempeste gli lascia una cicatrice a forma di felce.</li><li>A 12 anni Liria muore di malattia e gli lascia il suo cappotto.</li><li>A 19 anni, in missione in un porto, libera dalle catene la capitana pirata <a href="#personaggi/scirocco">Scirocco</a> per sfidarla alla pari. La batte e la lascia fuggire.</li><li>Per questo è <b>esiliato</b>. Può tornare solo battendo un Grande Maestro o riconsegnando Scirocco ai mercanti.</li></ul></div></div><div class="card"><div class="label">Carattere</div><div class="md"><ul><li><b>Tratti:</b> amichevole, ingenuo, ride quando è in difficoltà. Rispetta chi gli tiene testa. Mai crudele, mai arrogante.</li><li><b>Ideale:</b> «Se non rischi di perdere, che gusto c'è a vincere?»</li><li><b>Legame:</b> il cappotto di Liria; la rivincita con Scirocco.</li><li><b>Difetto:</b> impulsivo e imprudente, non rifiuta mai uno scontro interessante.</li></ul></div></div><div class="card"><div class="label">Come lo riconosci</div><div class="md"><p>Goliath, molto grosso. Cicatrice a felce. Porta il cappotto della madre.</p></div></div><div class="card"><div class="label">Visto al tavolo</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a> — si è presentato come il monaco in cerca della piratessa. Ha scatenato una rissa in locanda ed è stato cacciato; l'abbiamo ritrovato in un vicolo. All'impiccagione ha strappato il <a href="#tesori/medaglione-di-liliane-labouche">medaglione</a> a <a href="#personaggi/liliane-labouche">Liliane LaBouche</a>.</li></ul></div></div><div class="card"><div class="label">Legami</div><div class="md"><ul><li><a href="#personaggi/scirocco">Scirocco</a> — la rivale da ritrovare</li><li><a href="#personaggi/liliane-labouche">Liliane LaBouche</a> — ha il <a href="#tesori/medaglione-di-liliane-labouche">medaglione</a> del suo tesoro</li></ul></div></div><div class="card"><div class="label">Come è cambiato</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a> — ora porta il <a href="#tesori/medaglione-di-liliane-labouche">medaglione</a> di Liliane LaBouche.</li></ul></div></div><div class="card"><div class="label">Da chiedere</div><div class="md"><ul><li>Il nome scritto sulla scheda è «Mayka», negli appunti «Myka»: qual è giusto?</li></ul></div></div><div class="card"><div class="label">Porta con sé</div><div class="md"><p><a href="#tesori/medaglione-di-liliane-labouche">Medaglione di Liliane LaBouche</a></p></div></div></div>
+</section>
+<section class="view" id="v-compagni-jonas" hidden>
+<a class="back" href="#compagni"><svg class="i"><use href="#i-indietro"/></svg>Tutti i compagni</a><div class="hero"><div class="seal lg" style="--c:#a8823a">JL</div><div style="flex:1;min-width:200px"><div class="kicker">Fabri</div><h1>Jonas Levi</h1><p class="muted" style="margin:4px 0 0">Aasimar · Chierico (ordine Protettore) · Mercante · Caotico buono</p><div class="vitals"><div class="vit"><b>14</b><span>CA</span></div><div class="vit"><b>10</b><span>PF</span></div><div class="vit"><b>1</b><span>Livello</span></div></div></div></div><p class="lead" style="margin:14px 0 0">Chierico aasimar, «il santone illuminato», un tempo giovane rampollo.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g2"><div class="card wide"><div class="label">In sintesi</div><div class="md"><dl class="dl"><dt>Classe armatura</dt><dd>14 (giaco di maglia e scudo)</dd><dt>Punti forti</dt><dd>Saggezza 15, Forza 14, Costituzione 14; Intuizione e Medicina +4; Persuasione +3</dd><dt>Cosa fa per il gruppo</dt><dd>Il guaritore principale: Cura ferite, Parola guaritrice, Mani guaritrici, Salvare i morenti. Sente la magia (Individuazione del magico). Fa luce. Regge la prima linea con armatura e scudo</dd><dt>Lingue</dt><dd>Comune, Draconico, Gnomesco</dd></dl><p>Altro: vede al buio (18 m), subisce metà danni necrotici e radianti, ha il talento Fortunato. Incantesimi: 4 trucchetti (Fiamma sacra, Luce, Rintocco dei morti, Salvare i morenti) e 4 di 1° livello preparati (Cura ferite, Individuazione del magico, Parola guaritrice, Scudo della fede), con 2 slot.</p></div></div><div class="card"><div class="label">Origini</div><div class="md"><p>La scheda di Fabri non ha la storia. Da quello che si è visto al tavolo:</p><ul><li>figlio di ricchi, era il gran festaiolo di <a href="#atlante/port-roy">Port-Roy</a>;</li><li>a un certo punto «è asceso» e ha cambiato vita: oggi è il «santone illuminato»;</li><li>background da mercante, sa usare gli strumenti da navigatore.</li></ul></div></div><div class="card"><div class="label">Visto al tavolo</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a> — si è presentato come il santone illuminato. Conosceva già <a href="#compagni/tedr">Tedr</a>. È di Port-Roy e conosce bene la parte elegante: ci ha portato a cena dal suo amico ristoratore.</li></ul></div></div><div class="card"><div class="label">Legami</div><div class="md"><ul><li><a href="#compagni/tedr">Tedr</a> — amici di bevute da tempo, si conoscevano prima dell'avventura</li><li>L'amico ristoratore (nome?) — ha un locale nella parte elegante di <a href="#atlante/port-roy">Port-Roy</a>, un tempo bordello di lusso</li></ul></div></div><div class="card"><div class="label">Da chiedere</div><div class="md"><ul><li>A Fabri: la storia di Jonas (da dove viene, quale dio serve, perché ha lasciato la vita da rampollo).</li></ul></div></div></div>
+</section>
+<section class="view" id="v-compagni-jabari" hidden>
+<a class="back" href="#compagni"><svg class="i"><use href="#i-indietro"/></svg>Tutti i compagni</a><div class="hero"><div class="seal lg" style="--c:#2f4f6b">JM</div><div style="flex:1;min-width:200px"><div class="kicker">Ricky</div><h1>Jabari Livius M&#x27;arke</h1><p class="muted" style="margin:4px 0 0">Umano · Guerriero · Marinaio · Neutrale buono</p><div class="vitals"><div class="vit"><b>16</b><span>CA</span></div><div class="vit"><b>11</b><span>PF</span></div><div class="vit"><b>1</b><span>Livello</span></div></div></div></div><p class="lead" style="margin:14px 0 0">Guerriero umano, ex pescatore, che dà la caccia al comandante dei predoni che gli hanno sterminato la famiglia.</p><p class="note">La storia qui sotto viene dalla scheda di Ricky: <b>la sai tu, non per forza Nereus.</b></p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g2"><div class="card wide"><div class="label">In sintesi</div><div class="md"><dl class="dl"><dt>Classe armatura</dt><dd>16 (cotta di maglia)</dd><dt>Punti forti</dt><dd>Forza 16, Destrezza 15; Atletica +5; Acrobazia e Furtività +4; Intimidire +3</dd><dt>Cosa fa per il gruppo</dt><dd>Il picchiatore in prima linea: spadone a due mani (2d6+3), mazzafrusto, 8 giavellotti da lanciare, pugnale. Può curarsi da solo con Recuperare energie (azione bonus, 2 volte). Fa a pugni bene (talento Rissaiolo da taverna). Non lancia incantesimi</dd><dt>Lingue</dt><dd>Comune, Elfico, Gnomesco, Abissale (da approvare dal master)</dd></dl><p>Altro: talento Fortunato; ottiene Ispirazione eroica a ogni riposo lungo; sa usare gli strumenti da navigatore.</p></div></div><div class="card wide"><div class="label">Origini</div><div class="md"><ul><li>Nato in un villaggio di pescatori sulla costa, è cresciuto aiutando il padre in mare.</li><li>Un giorno, mentre era a pesca, una compagnia di predoni ha saccheggiato il villaggio e ucciso la sua famiglia e gran parte degli abitanti.</li><li>Con i pochi superstiti ha cercato vendetta per anni. Così ha imparato a combattere ed è diventato un guerriero.</li><li>La compagnia nemica alla fine si è dispersa e il suo <b>comandante è scomparso</b>. Jabari è partito per cercarne le tracce, e un nuovo scopo.</li></ul></div></div><div class="card"><div class="label">Carattere</div><div class="md"><ul><li>Diretto, impulsivo e orgoglioso. Pratico e istintivo: preferisce agire che ragionare a lungo.</li><li>Ama il mare, il vino e le sfide.</li><li>Non sopporta i prepotenti e difende chi è più debole.</li><li>Leale con i compagni, ma fatica a fidarsi degli sconosciuti. Preferisce i fatti alle parole.</li></ul></div></div><div class="card"><div class="label">Come lo riconosci</div><div class="md"><p>Alto e robusto, spalle larghe e muscoli da anni di mare e di combattimenti. Pelle scura, capelli neri in corte trecce, barba folta. Volto segnato dal sole e da alcune cicatrici. Sguardo intenso, espressione decisa.</p></div></div><div class="card"><div class="label">Legami</div><div class="md"><ul><li>Il comandante dei predoni (nome?) — il nemico che cerca</li></ul></div></div><div class="card"><div class="label">Da chiedere</div><div class="md"><ul><li>A Ricky: c'era alla sessione 1? Negli appunti non compare.</li><li>Come si chiamano la compagnia di predoni e il loro comandante?</li><li>La scheda dice «costa dell'Africa occidentale»: nel mondo del master come si chiama quella terra?</li></ul></div></div></div>
+</section>
+<section class="view" id="v-compagni-tedr" hidden>
+<a class="back" href="#compagni"><svg class="i"><use href="#i-indietro"/></svg>Tutti i compagni</a><div class="hero"><div class="seal lg" style="--c:#a4562a">RT</div><div style="flex:1;min-width:200px"><div class="kicker">Tede · al tavolo «Tedr»</div><h1>Rakhazar Tedhr</h1><p class="muted" style="margin:4px 0 0">Dragonide (rame) · Paladino · Viandante · Legale neutrale</p><div class="vitals"><div class="vit"><b>18</b><span>CA</span></div><div class="vit"><b>11</b><span>PF</span></div><div class="vit"><b>1</b><span>Livello</span></div></div></div></div><p class="lead" style="margin:14px 0 0">Paladino dragonide di rame. Il suo clan è stato massacrato da un drago nero, e lui cerca vendetta.</p><p class="note">La storia qui sotto viene dalla scheda di Tede: <b>la sai tu, non per forza Nereus.</b></p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g2"><div class="card wide"><div class="label">In sintesi</div><div class="md"><dl class="dl"><dt>Classe armatura</dt><dd>18 (cotta di maglia e scudo), la più alta del gruppo</dd><dt>Punti forti</dt><dd>Carisma 16, Forza 15; Intimidire +5; Atletica +4; Intuizione +3</dd><dt>Cosa fa per il gruppo</dt><dd>Il tank: regge i colpi in prima linea con spada lunga (1d8+2), 6 giavellotti e 2 pugnali. Cura con Imposizione delle mani (5 punti per riposo lungo, azione bonus; 5 punti tolgono anche il veleno). Soffio acido (1d10, cono di 4,5 m o linea di 9 m). Sa aprire serrature (arnesi da scasso)</dd><dt>Lingue</dt><dd>Comune, Draconico, Gigante</dd></dl><p>Altro: resiste ai danni da acido, vede al buio (18 m), talento Fortunato. Incantesimi di 1° livello (2 slot): Favore divino e Punizione divina (+2d8 radiosi dopo aver colpito).</p></div></div><div class="card"><div class="label">Origini</div><div class="md"><ul><li>Viene dal <b>clan del rame</b>, protetto da un antico drago di rame.</li><li>Il clan è stato <b>massacrato da un drago nero</b>.</li><li>È arrivato a <a href="#atlante/port-roy">Port-Roy</a> da poco e si è lasciato andare alla bella vita.</li></ul></div></div><div class="card"><div class="label">Carattere</div><div class="md"><ul><li>Buono, ma mosso dalla vendetta.</li></ul></div></div><div class="card"><div class="label">Come lo riconosci</div><div class="md"><p>Un omone di quasi 2 metri (1,99), scaglie color rame con sfumature rosse, tutto muscoli.</p></div></div><div class="card"><div class="label">Visto al tavolo</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a> — si è presentato come dragonide buono in cerca di vendetta. Conosceva già <a href="#compagni/jonas">Jonas</a>.</li></ul></div></div><div class="card"><div class="label">Legami</div><div class="md"><ul><li><a href="#compagni/jonas">Jonas</a> — amici di bevute da tempo, si conoscevano prima dell'avventura</li><li>Il drago nero (nome?) — il nemico che ha sterminato il suo clan</li></ul></div></div><div class="card"><div class="label">Da chiedere</div><div class="md"><ul><li>A Tede: il drago nero ha un nome? E il drago di rame che proteggeva il clan è morto anche lui?</li><li>Che dio o giuramento serve come paladino?</li></ul></div></div></div>
+</section>
+<section class="view" id="v-compagni-nenphis" hidden>
+<a class="back" href="#compagni"><svg class="i"><use href="#i-indietro"/></svg>Tutti i compagni</a><div class="hero"><div class="seal lg locked"><svg class="i" style="width:38px;height:38px"><use href="#i-lucchetto"/></svg></div><div style="flex:1;min-width:200px"><div class="kicker">Nico</div><h1>Nenphis</h1><p class="muted" style="margin:4px 0 0">??? · ??? · 1° livello</p></div></div><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="empty">Questa pagina si sblocca quando arriva la scheda di Nico.</div><div style="margin-top:14px"><div class="card"><div class="label">Da chiedere</div><div class="md"><ul><li>A Nico: la scheda (PDF o foto), specie e classe, la storia.</li><li>C'era alla sessione 1? Nei tuoi appunti non compare.</li></ul></div></div></div>
+</section>
+<section class="view" id="v-personaggi" hidden>
+<div class="kicker">Chi è chi</div><h1>Personaggi</h1><p class="lead">Le persone incontrate o nominate. I principali muovono la storia.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="filters" role="group" aria-label="Filtra"><button class="on" data-filter="tutti">Tutti</button><button data-filter="principale">Principali</button><button data-filter="secondario">Secondari</button></div><div class="grid g2" id="npc-list"><article class="card npc" id="personaggi-liliane-labouche" data-kind="principale"><div class="head"><div class="seal sm" style="--c:#8b1e1e">LL</div><div><h3><a class="plain" href="#personaggi/liliane-labouche">Liliane LaBouche</a></h3><div class="role">Principale</div></div></div><span class="status st-morto">Impiccata?</span><p style="margin-top:8px">Piratessa temutissima e famosissima, catturata e portata all'impiccagione a <a href="#atlante/port-roy">Port-Roy</a>.</p><div class="foot">Non ci abbiamo ancora parlato · <a href="#cronache/1">Sessione 1</a></div><a class="more" href="#personaggi/liliane-labouche">Apri la scheda ›</a></article><article class="card npc" id="personaggi-roy-richards" data-kind="principale"><div class="head"><div class="seal sm" style="--c:#55606e">RR</div><div><h3><a class="plain" href="#personaggi/roy-richards">Roy Richards</a></h3><div class="role">Principale</div></div></div><span class="status st-sparito">Scomparso</span><p style="margin-top:8px">Il grande esploratore dell'<a href="#atlante/l-impero">Impero</a>, «il nostro Magellano». Ha fondato <a href="#atlante/port-roy">Port-Roy</a> circa 200 anni fa.</p><div class="foot">Nessuno: è una figura storica · <a href="#cronache/1">Sessione 1</a> (nominato)</div><a class="more" href="#personaggi/roy-richards">Apri la scheda ›</a></article><article class="card npc" id="personaggi-scirocco" data-kind="principale"><div class="head"><div class="seal sm" style="--c:#45607a">S</div><div><h3><a class="plain" href="#personaggi/scirocco">Scirocco</a></h3><div class="role">Principale</div></div></div><span class="status st-vivo">Vivo</span><p style="margin-top:8px">Capitana pirata, la rivale di <a href="#compagni/mayka">Mayka</a>.</p><div class="foot">Non ancora incontrata · storia di <a href="#compagni/mayka">Mayka</a> (non ancora incontrata in gioco)</div><a class="more" href="#personaggi/scirocco">Apri la scheda ›</a></article><article class="card npc" id="personaggi-tiberio" data-kind="secondario"><div class="head"><div class="seal sm" style="--c:#6b4a2a">T</div><div><h3><a class="plain" href="#personaggi/tiberio">Tiberio</a></h3><div class="role">Secondario</div></div></div><span class="status st-vivo">Vivo</span><p style="margin-top:8px">Abita a <a href="#atlante/port-roy">Port-Roy</a> insieme a <a href="#personaggi/tito">Tito</a>. Chi è: da chiedere.</p><div class="foot"><a href="#cronache/1">Sessione 1</a></div><a class="more" href="#personaggi/tiberio">Apri la scheda ›</a></article><article class="card npc" id="personaggi-tito" data-kind="secondario"><div class="head"><div class="seal sm" style="--c:#6b4a2a">T</div><div><h3><a class="plain" href="#personaggi/tito">Tito</a></h3><div class="role">Secondario</div></div></div><span class="status st-vivo">Vivo</span><p style="margin-top:8px">Abita a <a href="#atlante/port-roy">Port-Roy</a> insieme a <a href="#personaggi/tiberio">Tiberio</a>. Chi è: da chiedere.</p><div class="foot"><a href="#cronache/1">Sessione 1</a></div><a class="more" href="#personaggi/tito">Apri la scheda ›</a></article><article class="card npc" id="personaggi-l-amico-di-jonas" data-kind="secondario"><div class="head"><div class="seal sm">?</div><div><h3>L&#x27;amico di Jonas</h3><div class="role">Secondario · senza scheda</div></div></div><span class="status st-ignoto">Nome ?</span><p style="margin-top:8px">Ha il ristorante dove abbiamo cenato</p><div class="foot"><a href="#atlante/port-roy">Port-Roy</a>, parte elegante · sessione 1</div></article></div>
+</section>
+<section class="view" id="v-personaggi-liliane-labouche" hidden>
+<a class="back" href="#personaggi"><svg class="i"><use href="#i-indietro"/></svg>Tutti i personaggi</a><div class="hero"><div class="seal lg" style="--c:#8b1e1e">LL</div><div style="flex:1;min-width:200px"><div class="kicker">Personaggio principale</div><h1>Liliane LaBouche</h1><div style="margin-top:8px"><span class="status st-morto">Impiccata?</span></div><div class="meta">Prima volta: <a href="#cronache/1">Sessione 1</a></div></div></div><p class="lead">Piratessa temutissima e famosissima, catturata e portata all'impiccagione a <a href="#atlante/port-roy">Port-Roy</a>.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g2"><div class="card"><div class="label">Cosa sappiamo</div><div class="md"><ul><li>Catturata: la notizia arriva con un messaggero durante la nostra cena.</li><li>All'alba, sul patibolo, libera una mano, tira fuori un <a href="#tesori/medaglione-di-liliane-labouche">medaglione</a> e grida: «Che il mio tesoro vada a chi è degno di trovarlo».</li><li><a href="#compagni/mayka">Mayka</a> afferra il medaglione e glielo strappa di mano.</li></ul></div></div><div class="card"><div class="label">Cosa vuole</div><div class="md"><ul><li>Che il suo tesoro finisca a qualcuno «degno» di trovarlo.</li><li>Sa qualcosa di <a href="#personaggi/scirocco">Scirocco</a>? È per questo che siamo andati da lei <span class="hyp">(ipotesi: è pirata come lei)</span>.</li></ul></div></div><div class="card"><div class="label">Rapporto con noi</div><div class="md"><p>Non ci abbiamo ancora parlato.</p></div></div><div class="card"><div class="label">Legami</div><div class="md"><ul><li><a href="#personaggi/scirocco">Scirocco</a> — altra capitana pirata <span class="hyp">(ipotesi: si conoscono)</span></li></ul></div></div><div class="card"><div class="label">Apparizioni</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a> — impiccagione, il medaglione passa a Mayka.</li></ul></div></div></div>
+</section>
+<section class="view" id="v-personaggi-roy-richards" hidden>
+<a class="back" href="#personaggi"><svg class="i"><use href="#i-indietro"/></svg>Tutti i personaggi</a><div class="hero"><div class="seal lg" style="--c:#55606e">RR</div><div style="flex:1;min-width:200px"><div class="kicker">Personaggio principale</div><h1>Roy Richards</h1><div style="margin-top:8px"><span class="status st-sparito">Scomparso</span></div><div class="meta">Prima volta: <a href="#cronache/1">Sessione 1</a> (nominato)</div></div></div><p class="lead">Il grande esploratore dell'<a href="#atlante/l-impero">Impero</a>, «il nostro Magellano». Ha fondato <a href="#atlante/port-roy">Port-Roy</a> circa 200 anni fa.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g2"><div class="card"><div class="label">Cosa sappiamo</div><div class="md"><ul><li>Esplorava per conto dell'Impero.</li><li>Ha fondato Port-Roy, che porta il suo nome, circa 200 anni fa.</li><li>Poi è partito per altre esplorazioni. Nell'ultima spedizione andava verso una zona sconosciuta: nessuno è più tornato. Si presume morto.</li></ul></div></div><div class="card"><div class="label">Rapporto con noi</div><div class="md"><p>Nessuno: è una figura storica.</p></div></div><div class="card"><div class="label">Legami</div><div class="md"><ul><li><a href="#atlante/l-impero">L&#x27;Impero</a> — per cui esplorava</li><li><a href="#atlante/port-roy">Port-Roy</a> — l'ha fondata</li></ul></div></div><div class="card"><div class="label">Apparizioni</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a> — il master racconta la storia della città.</li></ul></div></div></div>
+</section>
+<section class="view" id="v-personaggi-scirocco" hidden>
+<a class="back" href="#personaggi"><svg class="i"><use href="#i-indietro"/></svg>Tutti i personaggi</a><div class="hero"><div class="seal lg" style="--c:#45607a">S</div><div style="flex:1;min-width:200px"><div class="kicker">Personaggio principale</div><h1>Scirocco</h1><div style="margin-top:8px"><span class="status st-vivo">Vivo</span></div><div class="meta">Prima volta: storia di <a href="#compagni/mayka">Mayka</a> (non ancora incontrata in gioco)</div></div></div><p class="lead">Capitana pirata, la rivale di <a href="#compagni/mayka">Mayka</a>.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g2"><div class="card"><div class="label">Cosa sappiamo</div><div class="md"><p>Dalla scheda di Mayka (lo sappiamo noi giocatori, Nereus forse no):</p><ul><li>Era prigioniera in catene in un porto. Mayka, a 19 anni, l'ha liberata per sfidarla alla pari, l'ha battuta e l'ha lasciata fuggire.</li><li>Per questo Mayka è stato esiliato dalla sua tribù. Può tornare solo battendo un Grande Maestro o riconsegnando Scirocco ai mercanti.</li><li>Mayka vuole la rivincita con lei.</li></ul></div></div><div class="card"><div class="label">Rapporto con noi</div><div class="md"><p>Non ancora incontrata.</p></div></div><div class="card"><div class="label">Legami</div><div class="md"><ul><li><a href="#compagni/mayka">Mayka</a> — lo ha sfidato e perso, lui l'ha lasciata andare</li></ul></div></div></div>
+</section>
+<section class="view" id="v-personaggi-tiberio" hidden>
+<a class="back" href="#personaggi"><svg class="i"><use href="#i-indietro"/></svg>Tutti i personaggi</a><div class="hero"><div class="seal lg" style="--c:#6b4a2a">T</div><div style="flex:1;min-width:200px"><div class="kicker">Personaggio secondario</div><h1>Tiberio</h1><div style="margin-top:8px"><span class="status st-vivo">Vivo</span></div><div class="meta">Prima volta: <a href="#cronache/1">Sessione 1</a></div></div></div><p class="lead">Abita a <a href="#atlante/port-roy">Port-Roy</a> insieme a <a href="#personaggi/tito">Tito</a>. Chi è: da chiedere.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g2"><div class="card"><div class="label">Cosa sappiamo</div><div class="md"><ul><li>Abita all'inizio della parte elegante della città, all'altezza del locale dell'amico di <a href="#compagni/jonas">Jonas</a>, su una bella strada in discesa con casette di pietra, verso l'entroterra.</li></ul></div></div><div class="card"><div class="label">Legami</div><div class="md"><ul><li><a href="#personaggi/tito">Tito</a> — abitano insieme</li></ul></div></div><div class="card"><div class="label">Apparizioni</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a></li></ul></div></div></div>
+</section>
+<section class="view" id="v-personaggi-tito" hidden>
+<a class="back" href="#personaggi"><svg class="i"><use href="#i-indietro"/></svg>Tutti i personaggi</a><div class="hero"><div class="seal lg" style="--c:#6b4a2a">T</div><div style="flex:1;min-width:200px"><div class="kicker">Personaggio secondario</div><h1>Tito</h1><div style="margin-top:8px"><span class="status st-vivo">Vivo</span></div><div class="meta">Prima volta: <a href="#cronache/1">Sessione 1</a></div></div></div><p class="lead">Abita a <a href="#atlante/port-roy">Port-Roy</a> insieme a <a href="#personaggi/tiberio">Tiberio</a>. Chi è: da chiedere.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g2"><div class="card"><div class="label">Cosa sappiamo</div><div class="md"><ul><li>Abita all'inizio della parte elegante della città, all'altezza del locale dell'amico di <a href="#compagni/jonas">Jonas</a>, su una bella strada in discesa con casette di pietra, verso l'entroterra.</li></ul></div></div><div class="card"><div class="label">Legami</div><div class="md"><ul><li><a href="#personaggi/tiberio">Tiberio</a> — abitano insieme</li></ul></div></div><div class="card"><div class="label">Apparizioni</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a></li></ul></div></div></div>
+</section>
+<section class="view" id="v-atlante" hidden>
+<div class="kicker">Luoghi</div><h1>Atlante</h1><p class="lead">Dove siamo stati e chi comanda. Le mappe sono schizzi, non in scala.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><h2 style="margin-top:0">Luoghi</h2><div class="grid"><div class="card" id="atlante-port-roy"><div class="label"><svg class="i"><use href="#i-pin"/></svg>Luogo · siamo qui</div><h3 style="font-size:22px"><a class="plain" href="#atlante/port-roy">Port-Roy</a></h3><div class="meta">Uno dei due continenti (nome?), affacciata su una piccola baia</div><p style="margin-top:6px">Città di porto su una piccola baia, fondata circa 200 anni fa dall'esploratore <a href="#personaggi/roy-richards">Roy Richards</a>. Da immaginare come Portoferraio.</p><svg class="map" viewBox="0 0 400 330" role="img" aria-label="Mappa schematica di Port-Roy">
+<defs><pattern id="waves" width="24" height="10" patternUnits="userSpaceOnUse"><path d="M0 6c4-4 8-4 12 0s8 4 12 0" fill="none" stroke="#7d968e" stroke-width="1"/></pattern>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#b39466" stroke-width="1"/></pattern></defs>
+<rect width="400" height="330" fill="#efe1bf"/>
+<g fill="none" stroke="#c4a777" stroke-width="1"><path d="M230 70c30-18 70-22 110-10s45 6 60 0"/><path d="M245 52c28-14 60-16 95-6s45 4 60-2"/><path d="M262 34c24-10 50-11 80-4s40 3 58-2"/></g>
+<text x="390" y="22" text-anchor="end" font-family="Cinzel,serif" font-size="9" fill="#8f7656" letter-spacing="1">ENTROTERRA ↑</text>
+<path d="M18 160 L178 132 L188 252 L18 262 Z" fill="url(#hatch)" opacity=".55"/><path d="M18 160 L178 132 L188 252 L18 262 Z" fill="none" stroke="#8f7656" stroke-dasharray="4 3"/>
+<path d="M222 100 L385 82 L385 248 L216 252 Z" fill="#f6ead0" opacity=".8"/><path d="M222 100 L385 82 L385 248 L216 252 Z" fill="none" stroke="#8f7656" stroke-dasharray="4 3"/>
+<text x="32" y="178" font-family="Cinzel,serif" font-weight="700" font-size="12" fill="#5a3f24">PORTO</text>
+<text x="32" y="192" font-family="Cinzel,serif" font-weight="700" font-size="12" fill="#5a3f24">COMMERCIALE</text>
+<text x="32" y="205" font-family="EB Garamond,serif" font-style="italic" font-size="11" fill="#6b5238">sporco e degradato</text>
+<text x="372" y="218" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="12" fill="#5a3f24">PARTE ELEGANTE</text>
+<text x="372" y="231" text-anchor="end" font-family="EB Garamond,serif" font-style="italic" font-size="11" fill="#6b5238">verso il porto civile e il centro</text>
+<path d="M200 262 C196 220 204 180 198 140 S204 70 200 30" fill="none" stroke="#7a5a36" stroke-width="9" stroke-linecap="round"/>
+<path d="M200 262 C196 220 204 180 198 140 S204 70 200 30" fill="none" stroke="#e2cfa4" stroke-width="5" stroke-linecap="round"/>
+<text font-family="Cinzel,serif" font-size="9" fill="#5a3f24" letter-spacing="1.5" transform="translate(212 205) rotate(-88)">STRADA DEL POTERE</text>
+<g fill="#8a6a44" stroke="#5a3f24" stroke-width=".8"><rect x="178" y="14" width="14" height="14"/><path d="M176 14l9-7 9 7z"/><rect x="196" y="10" width="16" height="18"/><path d="M194 10l10-8 10 8z"/><rect x="216" y="16" width="12" height="12"/><path d="M214 16l8-6 8 6z"/></g>
+<path d="M282 168 C290 140 300 120 312 96" fill="none" stroke="#b39466" stroke-width="3" stroke-dasharray="1 4" stroke-linecap="round"/>
+<g fill="#cdb48a" stroke="#6b5238" stroke-width=".8"><rect x="300" y="100" width="10" height="8"/><path d="M299 100l6-5 6 5z"/><rect x="314" y="92" width="10" height="8"/><path d="M313 92l6-5 6 5z"/><rect x="292" y="114" width="10" height="8"/><path d="M291 114l6-5 6 5z"/></g>
+<g fill="#cdb48a" stroke="#6b5238" stroke-width=".8"><rect x="266" y="168" width="22" height="14"/><path d="M264 168l13-9 13 9z"/></g>
+<g fill="#b89c70" stroke="#6b5238" stroke-width=".8"><rect x="104" y="214" width="12" height="9"/><rect x="120" y="210" width="12" height="13"/><rect x="138" y="216" width="10" height="7"/></g>
+<circle cx="176" cy="158" r="13" fill="#e8d6ae" stroke="#8f7656"/><path d="M170 166v-14h10v3M170 156l3-4" fill="none" stroke="#8b1e1e" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M0 262 C50 256 100 274 150 270 C185 267 205 250 245 252 C300 255 345 268 400 258 L400 330 L0 330 Z" fill="#c9d6cc"/>
+<path d="M0 262 C50 256 100 274 150 270 C185 267 205 250 245 252 C300 255 345 268 400 258 L400 330 L0 330 Z" fill="url(#waves)" opacity=".6"/>
+<path d="M0 262 C50 256 100 274 150 270 C185 267 205 250 245 252 C300 255 345 268 400 258" fill="none" stroke="#7d968e" stroke-width="1.2"/>
+<text x="200" y="314" text-anchor="middle" font-family="Cinzel,serif" font-size="12" fill="#55706a" letter-spacing="3">LA BAIA</text>
+<g stroke="#6b5238" stroke-width="3" stroke-linecap="round"><path d="M40 266v22M66 270v22M92 272v20"/></g>
+<path d="M48 296h30l-5 7H54z" fill="#7a5a36"/><path d="M63 296v-16M63 281l10 8" stroke="#6b5238" stroke-width="1.3" fill="none"/>
+<path d="M30 240l18-22h4l-10 22" fill="none" stroke="#6b5238" stroke-width="1.6"/><path d="M48 218v26" stroke="#6b5238" stroke-width="1.6"/>
+<g stroke="#6b5238" stroke-width="3" stroke-linecap="round"><path d="M310 262v20M340 264v18"/></g>
+<g font-family="Cinzel,serif" font-size="10" font-weight="700" text-anchor="middle">
+<circle cx="62" cy="232" r="9" fill="#3a2416" stroke="#d6b265"/><text x="62" y="236" fill="#d6b265">1</text>
+<circle cx="126" cy="198" r="9" fill="#3a2416" stroke="#d6b265"/><text x="126" y="202" fill="#d6b265">2</text>
+<circle cx="156" cy="146" r="10" fill="#8b1e1e" stroke="#f3e7cc"/><text x="156" y="150" fill="#fbefd5">3</text>
+<circle cx="240" cy="24" r="9" fill="#3a2416" stroke="#d6b265"/><text x="240" y="28" fill="#d6b265">4</text>
+<circle cx="300" cy="166" r="9" fill="#3a2416" stroke="#d6b265"/><text x="300" y="170" fill="#d6b265">5</text>
+<circle cx="336" cy="108" r="9" fill="#3a2416" stroke="#d6b265"/><text x="336" y="112" fill="#d6b265">6</text>
+<circle cx="356" cy="276" r="9" fill="#3a2416" stroke="#d6b265"/><text x="356" y="280" fill="#d6b265">7</text></g>
+<g><rect x="8" y="8" width="118" height="34" rx="3" fill="#f6ead0" stroke="#a8823a"/><text x="67" y="24" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="12" fill="#6e1515">PORT-ROY</text><text x="67" y="36" text-anchor="middle" font-family="EB Garamond,serif" font-style="italic" font-size="10" fill="#6b5238">schizzo, non in scala</text></g>
+</svg>
+<ul class="legend">
+<li><span class="n">1</span><span>Arsenale e cantieri navali <span class="faint">· non esplorati</span></span></li>
+<li><span class="n">2</span><span>Bettole e bordelli per marinai. Qui la locanda della rissa <span class="hyp">(ipotesi)</span></span></li>
+<li><span class="n red">3</span><span>Piazza delle impiccagioni, sulla strada del potere, lato porto</span></li>
+<li><span class="n">4</span><span>Prigione, tribunale, palazzi del potere <span class="faint">· non esplorati</span></span></li>
+<li><span class="n">5</span><span>Ristorante dell'<a href="#personaggi/l-amico-di-jonas">amico di Jonas</a>, un tempo bordello di lusso</span></li>
+<li><span class="n">6</span><span>Casette di pietra in salita: qui abitano <a href="#personaggi/tito">Tito</a> e <a href="#personaggi/tiberio">Tiberio</a></span></li>
+<li><span class="n">7</span><span>Porto civile</span></li>
+<li><span class="n" style="background:transparent;border:1px dashed #8f7656;color:#8f7656">?</span><span>L'indirizzo di <a href="#compagni/nereus">Nereus</a>: non sappiamo dove</span></li>
+</ul><a class="more" href="#atlante/port-roy">Leggi tutto ›</a></div></div><h2>Fazioni</h2><div class="grid g2"><div class="card" id="atlante-l-impero"><div class="label"><svg class="i"><use href="#i-chiave"/></svg>Fazione</div><h3><a class="plain" href="#atlante/l-impero">L&#x27;Impero</a></h3><p>Il potere per cui esplorava <a href="#personaggi/roy-richards">Roy Richards</a>, il fondatore di <a href="#atlante/port-roy">Port-Roy</a>.</p><a class="more" href="#atlante/l-impero">Leggi tutto ›</a></div></div><h2 id="atlante-mondo">Il mondo conosciuto</h2><div class="card"><svg class="map" viewBox="0 0 400 190" role="img" aria-label="Due continenti separati da un oceano">
+<defs><pattern id="waves2" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 7c4-4 9-4 13 0s9 4 13 0" fill="none" stroke="#7d968e" stroke-width="1"/></pattern></defs>
+<rect width="400" height="190" fill="#c9d6cc"/><rect width="400" height="190" fill="url(#waves2)" opacity=".5"/>
+<path d="M0 0h88c14 18 30 30 26 52s-22 30-16 52 26 34 14 56-30 22-38 30H0z" fill="#efe1bf" stroke="#8f7656"/>
+<path d="M400 0h-80c-16 22-34 28-30 54s24 26 18 50-30 30-20 52 30 26 34 34h78z" fill="#efe1bf" stroke="#8f7656"/>
+<path d="M112 96 C170 60 230 60 290 92" fill="none" stroke="#6e1515" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M196 70l10 0-5 7z M201 58v12 M201 59l7 7h-7" fill="#6e1515" stroke="#6e1515" stroke-width="1"/>
+<text x="201" y="112" text-anchor="middle" font-family="Cinzel,serif" font-size="11" fill="#3e5550" letter-spacing="1">OCEANO</text>
+<text x="201" y="128" text-anchor="middle" font-family="EB Garamond,serif" font-style="italic" font-size="12" fill="#3e5550">1 – 1,5 mesi di vela</text>
+<text x="44" y="98" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#5a3f24">CONTINENTE</text>
+<text x="44" y="116" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="#8f7656">?</text>
+<text x="356" y="98" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#5a3f24">CONTINENTE</text>
+<text x="356" y="116" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" fill="#8f7656">?</text>
+</svg><p style="margin-top:10px"><b>Due continenti</b> separati da un oceano grande come l'Atlantico. In barca a vela ci vuole da 1 mese a 1 mese e mezzo, a seconda del vento. (master)</p><a class="more" href="#mondo">Leggi del mondo ›</a></div>
+</section>
+<section class="view" id="v-atlante-l-impero" hidden>
+<a class="back" href="#atlante"><svg class="i"><use href="#i-indietro"/></svg>Tutto l'atlante</a><div class="kicker">Fazione</div><h1>L&#x27;Impero</h1><div class="meta" style="margin-top:8px"><span>Prima volta: <a href="#cronache/1">Sessione 1</a></span></div><p class="lead">Il potere per cui esplorava <a href="#personaggi/roy-richards">Roy Richards</a>, il fondatore di <a href="#atlante/port-roy">Port-Roy</a>.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="grid g2"><div class="card"><div class="label">Cosa vogliono</div><div class="md"><ul><li>Esplorare e colonizzare nuove terre <span class="hyp">(ipotesi)</span>.</li></ul></div></div><div class="card"><div class="label">Chi ne fa parte</div><div class="md"><ul><li><a href="#personaggi/roy-richards">Roy Richards</a> — esploratore per conto dell'Impero (scomparso)</li></ul></div></div><div class="card"><div class="label">Dove operano</div><div class="md"><ul><li><a href="#atlante/port-roy">Port-Roy</a> <span class="hyp">(ipotesi: la città è dell'Impero?)</span></li></ul></div></div><div class="card"><div class="label">Rapporto con noi</div><div class="md"><p>Da scoprire.</p></div></div><div class="card"><div class="label">Apparizioni</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a> — nominato nella storia di Roy Richards.</li></ul></div></div></div>
+</section>
+<section class="view" id="v-atlante-port-roy" hidden>
+<a class="back" href="#atlante"><svg class="i"><use href="#i-indietro"/></svg>Tutto l'atlante</a><div class="kicker">Luogo · siamo qui</div><h1>Port-Roy</h1><div class="meta" style="margin-top:8px"><span>Dove: uno dei due continenti (nome?), affacciata su una piccola baia</span><span>Prima volta: <a href="#cronache/1">Sessione 1</a></span></div><p class="lead">Città di porto su una piccola baia, fondata circa 200 anni fa dall'esploratore <a href="#personaggi/roy-richards">Roy Richards</a>. Da immaginare come Portoferraio.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="card" style="margin-bottom:14px"><svg class="map" viewBox="0 0 400 330" role="img" aria-label="Mappa schematica di Port-Roy">
+<defs><pattern id="waves" width="24" height="10" patternUnits="userSpaceOnUse"><path d="M0 6c4-4 8-4 12 0s8 4 12 0" fill="none" stroke="#7d968e" stroke-width="1"/></pattern>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#b39466" stroke-width="1"/></pattern></defs>
+<rect width="400" height="330" fill="#efe1bf"/>
+<g fill="none" stroke="#c4a777" stroke-width="1"><path d="M230 70c30-18 70-22 110-10s45 6 60 0"/><path d="M245 52c28-14 60-16 95-6s45 4 60-2"/><path d="M262 34c24-10 50-11 80-4s40 3 58-2"/></g>
+<text x="390" y="22" text-anchor="end" font-family="Cinzel,serif" font-size="9" fill="#8f7656" letter-spacing="1">ENTROTERRA ↑</text>
+<path d="M18 160 L178 132 L188 252 L18 262 Z" fill="url(#hatch)" opacity=".55"/><path d="M18 160 L178 132 L188 252 L18 262 Z" fill="none" stroke="#8f7656" stroke-dasharray="4 3"/>
+<path d="M222 100 L385 82 L385 248 L216 252 Z" fill="#f6ead0" opacity=".8"/><path d="M222 100 L385 82 L385 248 L216 252 Z" fill="none" stroke="#8f7656" stroke-dasharray="4 3"/>
+<text x="32" y="178" font-family="Cinzel,serif" font-weight="700" font-size="12" fill="#5a3f24">PORTO</text>
+<text x="32" y="192" font-family="Cinzel,serif" font-weight="700" font-size="12" fill="#5a3f24">COMMERCIALE</text>
+<text x="32" y="205" font-family="EB Garamond,serif" font-style="italic" font-size="11" fill="#6b5238">sporco e degradato</text>
+<text x="372" y="218" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="12" fill="#5a3f24">PARTE ELEGANTE</text>
+<text x="372" y="231" text-anchor="end" font-family="EB Garamond,serif" font-style="italic" font-size="11" fill="#6b5238">verso il porto civile e il centro</text>
+<path d="M200 262 C196 220 204 180 198 140 S204 70 200 30" fill="none" stroke="#7a5a36" stroke-width="9" stroke-linecap="round"/>
+<path d="M200 262 C196 220 204 180 198 140 S204 70 200 30" fill="none" stroke="#e2cfa4" stroke-width="5" stroke-linecap="round"/>
+<text font-family="Cinzel,serif" font-size="9" fill="#5a3f24" letter-spacing="1.5" transform="translate(212 205) rotate(-88)">STRADA DEL POTERE</text>
+<g fill="#8a6a44" stroke="#5a3f24" stroke-width=".8"><rect x="178" y="14" width="14" height="14"/><path d="M176 14l9-7 9 7z"/><rect x="196" y="10" width="16" height="18"/><path d="M194 10l10-8 10 8z"/><rect x="216" y="16" width="12" height="12"/><path d="M214 16l8-6 8 6z"/></g>
+<path d="M282 168 C290 140 300 120 312 96" fill="none" stroke="#b39466" stroke-width="3" stroke-dasharray="1 4" stroke-linecap="round"/>
+<g fill="#cdb48a" stroke="#6b5238" stroke-width=".8"><rect x="300" y="100" width="10" height="8"/><path d="M299 100l6-5 6 5z"/><rect x="314" y="92" width="10" height="8"/><path d="M313 92l6-5 6 5z"/><rect x="292" y="114" width="10" height="8"/><path d="M291 114l6-5 6 5z"/></g>
+<g fill="#cdb48a" stroke="#6b5238" stroke-width=".8"><rect x="266" y="168" width="22" height="14"/><path d="M264 168l13-9 13 9z"/></g>
+<g fill="#b89c70" stroke="#6b5238" stroke-width=".8"><rect x="104" y="214" width="12" height="9"/><rect x="120" y="210" width="12" height="13"/><rect x="138" y="216" width="10" height="7"/></g>
+<circle cx="176" cy="158" r="13" fill="#e8d6ae" stroke="#8f7656"/><path d="M170 166v-14h10v3M170 156l3-4" fill="none" stroke="#8b1e1e" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M0 262 C50 256 100 274 150 270 C185 267 205 250 245 252 C300 255 345 268 400 258 L400 330 L0 330 Z" fill="#c9d6cc"/>
+<path d="M0 262 C50 256 100 274 150 270 C185 267 205 250 245 252 C300 255 345 268 400 258 L400 330 L0 330 Z" fill="url(#waves)" opacity=".6"/>
+<path d="M0 262 C50 256 100 274 150 270 C185 267 205 250 245 252 C300 255 345 268 400 258" fill="none" stroke="#7d968e" stroke-width="1.2"/>
+<text x="200" y="314" text-anchor="middle" font-family="Cinzel,serif" font-size="12" fill="#55706a" letter-spacing="3">LA BAIA</text>
+<g stroke="#6b5238" stroke-width="3" stroke-linecap="round"><path d="M40 266v22M66 270v22M92 272v20"/></g>
+<path d="M48 296h30l-5 7H54z" fill="#7a5a36"/><path d="M63 296v-16M63 281l10 8" stroke="#6b5238" stroke-width="1.3" fill="none"/>
+<path d="M30 240l18-22h4l-10 22" fill="none" stroke="#6b5238" stroke-width="1.6"/><path d="M48 218v26" stroke="#6b5238" stroke-width="1.6"/>
+<g stroke="#6b5238" stroke-width="3" stroke-linecap="round"><path d="M310 262v20M340 264v18"/></g>
+<g font-family="Cinzel,serif" font-size="10" font-weight="700" text-anchor="middle">
+<circle cx="62" cy="232" r="9" fill="#3a2416" stroke="#d6b265"/><text x="62" y="236" fill="#d6b265">1</text>
+<circle cx="126" cy="198" r="9" fill="#3a2416" stroke="#d6b265"/><text x="126" y="202" fill="#d6b265">2</text>
+<circle cx="156" cy="146" r="10" fill="#8b1e1e" stroke="#f3e7cc"/><text x="156" y="150" fill="#fbefd5">3</text>
+<circle cx="240" cy="24" r="9" fill="#3a2416" stroke="#d6b265"/><text x="240" y="28" fill="#d6b265">4</text>
+<circle cx="300" cy="166" r="9" fill="#3a2416" stroke="#d6b265"/><text x="300" y="170" fill="#d6b265">5</text>
+<circle cx="336" cy="108" r="9" fill="#3a2416" stroke="#d6b265"/><text x="336" y="112" fill="#d6b265">6</text>
+<circle cx="356" cy="276" r="9" fill="#3a2416" stroke="#d6b265"/><text x="356" y="280" fill="#d6b265">7</text></g>
+<g><rect x="8" y="8" width="118" height="34" rx="3" fill="#f6ead0" stroke="#a8823a"/><text x="67" y="24" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="12" fill="#6e1515">PORT-ROY</text><text x="67" y="36" text-anchor="middle" font-family="EB Garamond,serif" font-style="italic" font-size="10" fill="#6b5238">schizzo, non in scala</text></g>
+</svg>
+<ul class="legend">
+<li><span class="n">1</span><span>Arsenale e cantieri navali <span class="faint">· non esplorati</span></span></li>
+<li><span class="n">2</span><span>Bettole e bordelli per marinai. Qui la locanda della rissa <span class="hyp">(ipotesi)</span></span></li>
+<li><span class="n red">3</span><span>Piazza delle impiccagioni, sulla strada del potere, lato porto</span></li>
+<li><span class="n">4</span><span>Prigione, tribunale, palazzi del potere <span class="faint">· non esplorati</span></span></li>
+<li><span class="n">5</span><span>Ristorante dell'<a href="#personaggi/l-amico-di-jonas">amico di Jonas</a>, un tempo bordello di lusso</span></li>
+<li><span class="n">6</span><span>Casette di pietra in salita: qui abitano <a href="#personaggi/tito">Tito</a> e <a href="#personaggi/tiberio">Tiberio</a></span></li>
+<li><span class="n">7</span><span>Porto civile</span></li>
+<li><span class="n" style="background:transparent;border:1px dashed #8f7656;color:#8f7656">?</span><span>L'indirizzo di <a href="#compagni/nereus">Nereus</a>: non sappiamo dove</span></li>
+</ul></div><div class="grid g2"><div class="card wide"><div class="label">Com&#x27;è</div><div class="md"><p>La città ha due anime, divise da una strada.</p><ul><li><b>Il porto commerciale</b> — la parte più vera, sporca e degradata. Cantieri e arsenale dove si costruiscono le navi, bettole e bordelli per marinai. Qui c'è la locanda dove <a href="#compagni/mayka">Mayka</a> è stato cacciato <span class="hyp">(ipotesi: il master non l'ha detto esplicitamente)</span>.</li><li><b>La parte elegante</b> — verso il porto civile e il centro. Locali di lusso, come il ristorante dell'amico di <a href="#compagni/jonas">Jonas</a> (un tempo bordello di lusso, oggi locanda). Più nell'entroterra, dove il terreno sale un po', una strada in discesa con casette di pietra: lì abitano <a href="#personaggi/tito">Tito</a> e <a href="#personaggi/tiberio">Tiberio</a>, all'altezza del locale dell'amico di Jonas.</li><li><b>La strada del potere</b> — divide le due parti e porta alla prigione, al tribunale e ai palazzi del potere. A metà c'è una piazza: lì si fanno le impiccagioni, dal lato del porto commerciale.</li></ul></div></div><div class="card"><div class="label">Chi c&#x27;è</div><div class="md"><ul><li><a href="#personaggi/tito">Tito</a> e <a href="#personaggi/tiberio">Tiberio</a> — abitano nella parte elegante</li><li>L'amico di Jonas — ha il ristorante/locanda nella parte elegante (nome?)</li></ul></div></div><div class="card"><div class="label">Cosa ci è successo</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a> — ci conosciamo in una locanda, rissa, cena dall'amico di Jonas, impiccagione di <a href="#personaggi/liliane-labouche">Liliane LaBouche</a> nella piazza.</li></ul></div></div><div class="card"><div class="label">Cose non esplorate</div><div class="md"><ul><li>L'indirizzo che aveva <a href="#compagni/nereus">Nereus</a>: dove porta?</li><li>Prigione, tribunale, palazzi del potere.</li><li>Arsenale e cantieri navali.</li></ul></div></div></div>
+</section>
+<section class="view" id="v-bestiario" hidden>
+<div class="kicker">Creature</div><h1>Bestiario</h1><p class="lead">Ogni mostro affrontato si sblocca qui, con cosa ha funzionato contro di lui.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="empty" style="margin-bottom:18px">Nessun mostro incontrato finora. <b>0</b> scoperti.</div><div class="dex"><div class="cell"><svg viewBox="0 0 100 100"><use href="#s-drago"/></svg><b>???</b><small>N. 001</small></div><div class="cell"><svg viewBox="0 0 100 100"><use href="#s-teschio"/></svg><b>???</b><small>N. 002</small></div><div class="cell"><svg viewBox="0 0 100 100"><use href="#s-lupo"/></svg><b>???</b><small>N. 003</small></div><div class="cell"><svg viewBox="0 0 100 100"><use href="#s-ragno"/></svg><b>???</b><small>N. 004</small></div><div class="cell"><svg viewBox="0 0 100 100"><use href="#s-melma"/></svg><b>???</b><small>N. 005</small></div><div class="cell"><svg viewBox="0 0 100 100"><use href="#s-tentacolo"/></svg><b>???</b><small>N. 006</small></div><div class="cell"><svg viewBox="0 0 100 100"><use href="#s-teschio"/></svg><b>???</b><small>N. 007</small></div><div class="cell"><svg viewBox="0 0 100 100"><use href="#s-drago"/></svg><b>???</b><small>N. 008</small></div></div><p class="faint" style="font-size:14.5px;margin-top:12px">Le sagome bloccate sono solo decorazione: non dicono quali mostri arriveranno.</p>
+</section>
+<section class="view" id="v-tesori" hidden>
+<div class="kicker">Inventario del gruppo</div><h1>Tesori</h1><p class="lead">Oggetti importanti per la storia e chi li porta.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="card feature" id="tesori-medaglione-di-liliane-labouche" style="margin-bottom:14px"><div class="item"><a class="plain" href="#tesori/medaglione-di-liliane-labouche"><img class="art-img" src="assets/medaglione-di-liliane-labouche-disegno-del-master.jpg" alt="Medaglione di Liliane LaBouche" loading="lazy"></a><div class="body"><div class="label">Oggetto della storia · magico: ?</div><h3 style="font-size:21px"><a class="plain" href="#tesori/medaglione-di-liliane-labouche">Medaglione di Liliane LaBouche</a></h3><div class="meta" style="margin-bottom:8px"><span>Lo porta: <a href="#compagni/mayka">Mayka</a></span><span>Da: <a href="#personaggi/liliane-labouche">Liliane LaBouche</a>, all&#x27;impiccagione</span><span>Dalla <a href="#cronache/1">Sessione 1</a></span></div><p>Il medaglione che <a href="#personaggi/liliane-labouche">Liliane LaBouche</a> ha tirato fuori sul patibolo gridando «Che il mio tesoro vada a chi è degno di trovarlo». Ora ce l'ha <a href="#compagni/mayka">Mayka</a>.</p><a class="more" href="#tesori/medaglione-di-liliane-labouche">Apri ›</a></div></div></div><h2>Borsa del gruppo</h2><div class="slots"><a class="slot full" href="#tesori/medaglione-di-liliane-labouche" title="Medaglione di Liliane LaBouche"><img src="assets/medaglione-di-liliane-labouche-disegno-del-master.jpg" alt=""></a><div class="slot">vuoto</div><div class="slot">vuoto</div><div class="slot">vuoto</div><div class="slot">vuoto</div><div class="slot">vuoto</div></div>
+</section>
+<section class="view" id="v-tesori-medaglione-di-liliane-labouche" hidden>
+<a class="back" href="#tesori"><svg class="i"><use href="#i-indietro"/></svg>Tutti i tesori</a><div class="kicker">Tesoro</div><h1>Medaglione di Liliane LaBouche</h1><div class="meta" style="margin-top:8px"><span>Lo porta: <a href="#compagni/mayka">Mayka</a></span><span>Da: <a href="#personaggi/liliane-labouche">Liliane LaBouche</a>, all&#x27;impiccagione</span><span>Dalla <a href="#cronache/1">Sessione 1</a></span><span>Magico: ?</span></div><p class="lead">Il medaglione che <a href="#personaggi/liliane-labouche">Liliane LaBouche</a> ha tirato fuori sul patibolo gridando «Che il mio tesoro vada a chi è degno di trovarlo». Ora ce l'ha <a href="#compagni/mayka">Mayka</a>.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><div class="card treasure-pic"><div class="md"><p><img class="img-embed" src="assets/medaglione-di-liliane-labouche-disegno-del-master.jpg" alt="Medaglione di Liliane LaBouche - disegno del master" loading="lazy" style="max-width:min(100%,400px)"><br><em>Disegno del master.</em></p></div></div><div class="grid g2"><div class="card wide"><div class="label">Com&#x27;è fatto</div><div class="md"><p>Descrizione del disegno, senza interpretare:</p><ul><li><b>Forma:</b> rotondo, con un doppio bordo esterno.</li><li><b>Sul bordo:</b> quattro blocchi scuri, in alto, a destra, a sinistra e in basso. Quello in alto è il più grande, quello in basso è sottile.</li><li><b>Tra i blocchi, sul bordo:</b> quattro segni simili a rune, in diagonale. In alto a sinistra e in basso a sinistra un segno a griglia (tipo «#»), in alto a destra un segno tipo «M» con dei trattini, in basso a destra un segno tipo «K» o «Ł».</li><li><b>Al centro:</b> in alto una croce o un pugnale (†) sotto un arco ombreggiato. Sotto, tre puntini. Ai lati due falci di luna, una a sinistra e una a destra. In basso un cerchio con un cerchio più piccolo dentro.</li></ul></div></div><div class="card"><div class="label">Cosa sappiamo</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a> — Liliane lo tira fuori durante l'impiccagione e grida la frase sul tesoro. Mayka glielo strappa di mano.</li></ul></div></div><div class="card"><div class="label">Ipotesi</div><div class="md"><ul><li>Le falci ai lati, il cerchio in basso e l'arco in alto sembrano <b>fasi della luna</b> <span class="hyp">(ipotesi)</span>.</li><li>I quattro blocchi sul bordo potrebbero essere i <b>punti cardinali</b>, e il medaglione una specie di bussola o di chiave per il tesoro <span class="hyp">(ipotesi)</span>.</li><li>I segni sul bordo potrebbero essere lettere o numeri da decifrare <span class="hyp">(ipotesi)</span>.</li></ul></div></div><div class="card"><div class="label">Da scoprire</div><div class="md"><ul><li>Il medaglione si apre? Ha un retro?</li><li>È magico? Jonas può provare con Individuazione del magico (1° livello, oppure rituale senza slot).</li><li>Cosa vogliono dire i segni sul bordo? Qualcuno del gruppo li riconosce?</li><li>Dove porta il tesoro?</li></ul></div></div><div class="card"><div class="label">Apparizioni</div><div class="md"><ul><li><a href="#cronache/1">Sessione 1</a> — passa da Liliane a Mayka.</li></ul></div></div></div>
+</section>
+<section class="view" id="v-mondo" hidden>
+<div class="kicker">Lore</div><h1>Il mondo</h1><p class="lead">Quello che un abitante del mondo sa. Tra parentesi da dove viene l'informazione.</p><div class="orn"><svg viewBox="0 0 46 14"><path d="M23 1l5 6-5 6-5-6zM2 7h12M32 7h12"/><circle cx="14" cy="7" r="1.5"/><circle cx="32" cy="7" r="1.5"/></svg></div><h2 id="mondo-ambientazione">Ambientazione</h2><div class="card"><div class="md"><ul><li><b>Nome del mondo / della regione:</b> <span class="q">?</span></li><li><b>Tono</b> (eroico, cupo, comico, piratesco…): tanti pirati e porti finora (al tavolo)</li><li><b>Ambientazione ufficiale o inventata dal master:</b> <span class="q">?</span></li></ul></div></div><h2 id="mondo-geografia">Geografia</h2><div class="card"><div class="md"><ul><li><b>Due continenti</b> separati da un oceano grande come l'Atlantico. In barca a vela ci vuole da 1 mese a 1 mese e mezzo, a seconda del vento. (master)<ul><li>Continente 1: nome?</li><li>Continente 2: nome?</li></ul></li><li><b><a href="#atlante/port-roy">Port-Roy</a></b> — la città dove siamo ora, su una piccola baia. Fondata da <a href="#personaggi/roy-richards">Roy Richards</a>. (master)</li></ul></div></div><h2 id="mondo-storia-del-mondo">Storia del mondo</h2><div class="card"><div class="md"><ul><li>C'è un <b><a href="#atlante/l-impero">Impero</a></b> che manda esploratori a scoprire nuove terre. (master)</li><li>Circa 200 anni fa <a href="#personaggi/roy-richards">Roy Richards</a>, il più grande esploratore dell'Impero, fonda Port-Roy. Poi sparisce durante una spedizione verso una zona sconosciuta. (master)</li><li><a href="#personaggi/liliane-labouche">Liliane LaBouche</a> era una delle piratesse più temute e famose. (al tavolo)</li></ul></div></div><h2 id="mondo-specie-e-popoli">Specie e popoli</h2><div class="card"><div class="md"><ul><li><b>Elfi:</b> Nereus cerca risposte sull'origine della sua specie. Tutto quello che si scopre sugli elfi va qui.</li></ul></div></div><h2 id="mondo-parole-del-master">Parole del master</h2><div class="card" style="padding:6px 10px"><div class="md"><div class="tblwrap"><table class="tbl stack labels"><thead><tr><th>Parola</th><th>Cosa vuol dire</th><th>Sessione</th></tr></thead><tbody><tr><td data-label="Parola">Port-Roy</td><td data-label="Cosa vuol dire">la città, dal nome del fondatore Roy Richards</td><td data-label="Sessione">1</td></tr></tbody></table></div></div></div><h2>Da scoprire</h2><div class="grid g3"><div class="card" id="mondo-divinita-e-religione"><div class="label">Divinità e religione</div><p class="faint" style="margin:0">? Utile per Jonas (chierico) e Mayka (accolito, ha un simbolo sacro).</p></div><div class="card" id="mondo-magia"><div class="label">Magia</div><p class="faint" style="margin:0">? Quanto è comune, come la vede la gente, chi la usa.</p></div><div class="card" id="mondo-monete-calendario-vita-quotidiana"><div class="label">Monete, calendario, vita quotidiana</div><p class="faint" style="margin:0">?</p></div></div>
+</section>
+
+    </div>
+    <div class="footer">Aggiornato il 29/11/2026</div>
+  </main>
+</div>
+<div class="backdrop" id="backdrop"></div>
+<nav class="sheet" id="sheet" aria-label="Altre sezioni"><a href="#personaggi" data-nav="personaggi"><svg class="i"><use href="#i-personaggi"/></svg>Personaggi</a><a href="#atlante" data-nav="atlante"><svg class="i"><use href="#i-atlante"/></svg>Atlante</a><a href="#bestiario" data-nav="bestiario"><svg class="i"><use href="#i-bestiario"/></svg>Bestiario</a><a href="#tesori" data-nav="tesori"><svg class="i"><use href="#i-tesori"/></svg>Tesori</a><a href="#mondo" data-nav="mondo"><svg class="i"><use href="#i-mondo"/></svg>Il mondo</a></nav>
+<nav class="tabbar" aria-label="Sezioni principali"><a href="#tomo" data-nav="tomo"><svg class="i"><use href="#i-tomo"/></svg>Tomo</a><a href="#cronache" data-nav="cronache"><svg class="i"><use href="#i-cronache"/></svg>Cronache</a><a href="#missioni" data-nav="missioni"><svg class="i"><use href="#i-missioni"/></svg>Missioni</a><a href="#compagni" data-nav="compagni"><svg class="i"><use href="#i-compagni"/></svg>Compagni</a><button type="button" id="more-btn" aria-expanded="false"><svg class="i"><use href="#i-altro"/></svg>Altro</button></nav>
+<script>
+(function(){
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var moreBtn = document.getElementById('more-btn');
+  var MORE = ['personaggi','atlante','bestiario','tesori','mondo'];
+  var TITLES = {tomo:'Il Tomo',cronache:'Cronache',missioni:'Missioni',compagni:'Compagni',personaggi:'Personaggi',atlante:'Atlante',bestiario:'Bestiario',tesori:'Tesori',mondo:'Il mondo'};
+  var APP = 'Diario di viaggio';
+
+  function closeSheet(){ document.body.classList.remove('sheet-open'); moreBtn.setAttribute('aria-expanded','false'); }
+  moreBtn.addEventListener('click', function(){
+    var open = document.body.classList.toggle('sheet-open');
+    moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.getElementById('backdrop').addEventListener('click', closeSheet);
+
+  function setFilter(kind){
+    document.querySelectorAll('.filters button').forEach(function(b){ b.classList.toggle('on', b.dataset.filter === kind); });
+    document.querySelectorAll('#npc-list .npc').forEach(function(c){ c.hidden = !(kind === 'tutti' || c.dataset.kind === kind); });
+  }
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click', function(){ setFilter(b.dataset.filter); });
+  });
+
+  function route(){
+    var h = '';
+    try { h = decodeURIComponent(location.hash.replace(/^#/, '')); } catch(e) { h = location.hash.replace(/^#/, ''); }
+    h = h || 'tomo';
+    var parts = h.split('/');
+    var sec = parts[0], sub = parts.slice(1).join('-');
+    var target = document.getElementById('v-' + sec + (sub ? '-' + sub : ''));
+    var anchor = null;
+    if (!target) {
+      target = document.getElementById('v-' + sec);
+      if (sub) anchor = document.getElementById(sec + '-' + sub);
+    }
+    if (!target) { target = document.getElementById('v-tomo'); sec = 'tomo'; }
+    views.forEach(function(v){ v.hidden = (v !== target); });
+    navLinks.forEach(function(a){ a.classList.toggle('active', a.dataset.nav === sec); });
+    moreBtn.classList.toggle('active', MORE.indexOf(sec) !== -1);
+    closeSheet();
+    if (sec === 'personaggi') setFilter('tutti');
+    var h1 = target.querySelector('h1');
+    var t = TITLES[sec] || APP;
+    if (sub && h1) t = h1.textContent + ' · ' + t;
+    document.title = t + ' · ' + APP;
+    if (anchor) {
+      setTimeout(function(){
+        anchor.scrollIntoView({behavior:'smooth', block:'center'});
+        anchor.classList.remove('flash'); void anchor.offsetWidth; anchor.classList.add('flash');
+      }, 30);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
